@@ -1,21 +1,39 @@
-import { motion } from 'motion/react';
-import { ease } from '../motionPresets.js';
+export default function MenuCard({ item, category, onPreviewStart, onPreviewMove, onPreviewEnd }) {
+  const color = category?.color || '#5B1725';
 
-// Price is shown only when the owner has supplied one in menu.js.
-export default function MenuCard({ item, categoryLabel, showCategory }) {
+  const handleFocus = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    onPreviewStart(item, color, { x: rect.right - 20, y: rect.top + rect.height / 2 });
+  };
+
   return (
-    <motion.li
-      className="menu-item"
-      layout="position"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease }}
+    <div
+      className="menu-row"
+      tabIndex={0}
+      style={{ '--cat-color': color }}
+      onMouseEnter={(e) => onPreviewStart(item, color, { x: e.clientX, y: e.clientY })}
+      onMouseMove={(e) => onPreviewMove({ x: e.clientX, y: e.clientY })}
+      onMouseLeave={onPreviewEnd}
+      onFocus={handleFocus}
+      onBlur={onPreviewEnd}
     >
-      <h3>{item.name}</h3>
-      {item.price && <span className="menu-item__price">{item.price}</span>}
-      {showCategory && <span className="menu-item__cat">{categoryLabel}</span>}
-      {item.description && <p>{item.description}</p>}
-    </motion.li>
+      <div className="menu-row-content">
+        <div className="menu-row-head">
+          <h3 className="menu-row-name">{item.name}</h3>
+          {item.price && <span className="menu-row-price">{item.price}</span>}
+        </div>
+        <p className="menu-row-desc">{item.description}</p>
+        {category && <span className="menu-row-cat">{category.label}</span>}
+      </div>
+
+      {/* Shown on touch devices where hover is unavailable */}
+      <div className="menu-row-thumb" aria-hidden="true">
+        {item.image?.src ? (
+          <img src={item.image.src} alt="" loading="lazy" />
+        ) : (
+          <div className="menu-row-thumb-soon">Photo soon</div>
+        )}
+      </div>
+    </div>
   );
 }

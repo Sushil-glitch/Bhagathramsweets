@@ -2,83 +2,79 @@ import { business, navLinks } from '../data/business.js';
 import { imageCredits } from '../data/images.js';
 
 export default function Footer() {
-  const { phone, social, address } = business;
-  const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null;
-  const socials = [
-    { label: 'Instagram', url: social.instagram },
-    { label: 'Facebook', url: social.facebook },
-  ].filter((s) => s.url);
+  const year = new Date().getFullYear();
+  const hasPhone = Boolean(business.phone?.trim());
+  const hasInsta = Boolean(business.social?.instagram?.trim());
+  const hasFb = Boolean(business.social?.facebook?.trim());
 
   return (
-    <footer className="footer">
+    <footer className="footer section-dark" data-nav-theme="dark">
       <div className="container">
-        <div className="footer__grid">
+        <div className="footer-grid">
           <div>
-            <a href="#home" className="brand" aria-label={`${business.wordmark} home`}>
-              <span className="brand__word">{business.wordmark}</span>
-              <span className="brand__sub">{business.descriptor}</span>
-            </a>
-            <p className="footer__about">
-              Traditional Indian sweets, fresh snacks and chaats in Shivaji Nagar, Bengaluru.
+            <div className="footer-wordmark">{business.wordmark}</div>
+            <p className="footer-desc">
+              {business.name} — traditional Indian sweets, savoury snacks and chaats on Commercial Street, Bengaluru.
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <h3>Explore</h3>
-            <ul>
-              {navLinks.map((l) => (
-                <li key={l.id}>
-                  <a href={`#${l.id}`}>{l.label}</a>
+          <div>
+            <h3 className="footer-heading">Quick Links</h3>
+            <ul className="footer-links">
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a href={`#${link.id}`}>{link.label}</a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
 
           <div>
-            <h3>Find us</h3>
-            <address>
-              {address.lines.map((l) => (
-                <span key={l} style={{ display: 'block' }}>
-                  {l}
-                </span>
-              ))}
-            </address>
-            <ul style={{ marginTop: '1rem' }}>
+            <h3 className="footer-heading">Visit &amp; Contact</h3>
+            <p className="footer-address">{business.address.oneLine}</p>
+            <ul className="footer-links">
               <li>
                 <a href={business.location.directionsUrl} target="_blank" rel="noopener noreferrer">
-                  Get directions
+                  Get Directions on Google Maps
                 </a>
               </li>
-              {phoneHref && (
+              {hasPhone && (
                 <li>
-                  <a href={phoneHref}>{phone}</a>
+                  <a href={`tel:${business.phone.replace(/\s+/g, '')}`}>{business.phone}</a>
                 </li>
               )}
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    {s.label}
+              {hasInsta && (
+                <li>
+                  <a href={business.social.instagram} target="_blank" rel="noopener noreferrer">
+                    Instagram
                   </a>
                 </li>
-              ))}
+              )}
+              {hasFb && (
+                <li>
+                  <a href={business.social.facebook} target="_blank" rel="noopener noreferrer">
+                    Facebook
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
 
-        <details className="footer__credits">
+        <details className="footer-credits">
           <summary>Photo credits (demo imagery)</summary>
           <ul>
-            {imageCredits.map((c) => (
-              <li key={c}>{c}</li>
+            {imageCredits.map((credit, idx) => (
+              <li key={idx}>{credit}</li>
             ))}
           </ul>
         </details>
 
-        <div className="footer__bottom">
+        <div className="footer-bottom">
           <span>
-            &copy; {new Date().getFullYear()} {business.name}
+            &copy; {year} {business.name}. All rights reserved.
           </span>
-          <span>Website demo for presentation</span>
+          <span>Frontend demonstration site.</span>
         </div>
       </div>
     </footer>

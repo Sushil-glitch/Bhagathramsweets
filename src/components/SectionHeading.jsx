@@ -1,22 +1,18 @@
 import { motion } from 'motion/react';
-import { fadeUp, stagger, viewOnce } from '../motionPresets.js';
+import { fadeUp, viewOnce } from '../motionPresets.js';
 
-export default function SectionHeading({ eyebrow, title, children, center = false, id }) {
+export default function SectionHeading({ eyebrow, title, subtitle }) {
   return (
     <motion.div
-      className={`section-heading${center ? ' section-heading--center' : ''}`}
-      variants={stagger(0.12)}
+      className="section-heading"
+      variants={fadeUp}
       initial="hidden"
       whileInView="show"
       viewport={viewOnce}
     >
-      <motion.span className="eyebrow" variants={fadeUp}>
-        {eyebrow}
-      </motion.span>
-      <motion.h2 id={id} variants={fadeUp}>
-        {title}
-      </motion.h2>
-      {children && <motion.p variants={fadeUp}>{children}</motion.p>}
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {subtitle && <p>{subtitle}</p>}
     </motion.div>
   );
 }

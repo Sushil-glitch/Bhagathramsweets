@@ -1,24 +1,22 @@
-// Renders an image from src/data/images.js, or an honest "photo to be added" slot when src is null.
-export default function Photo({ image, className = '', eager = false, sizes }) {
+export default function Photo({ image, eager = false, className = '', label }) {
   if (!image?.src) {
     return (
-      <div className={`photo photo--empty ${className}`} role="img" aria-label={image?.alt || 'Photo to be added'}>
-        <span>Photo to be added</span>
+      <div className={`photo-placeholder ${className}`} role="img" aria-label={image?.alt || label || 'Photo coming soon'}>
+        <span>{label || 'Photo coming soon'}</span>
+        <small>Photo to be added</small>
       </div>
     );
   }
+
   return (
-    <div className={`photo ${className}`}>
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes={sizes}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchpriority={eager ? 'high' : undefined}
-      />
-    </div>
+    <img
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      className={className}
+    />
   );
 }

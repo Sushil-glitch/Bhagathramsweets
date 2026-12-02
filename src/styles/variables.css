@@ -1,13 +1,27 @@
 :root {
+  /* Core heritage palette */
   --maroon: #5b1725;
   --wine: #351018;
   --gold: #c49a55;
   --gold-soft: #e6d3ad;
   --ivory: #f8f2e8;
   --cream: #fffdf8;
-  --sage: #78836a;
   --charcoal: #292321;
   --muted: #6b605a;
+
+  /* Festive v2 accents */
+  --saffron: #e8801f;
+  --marigold: #f4b63a;
+  --rose: #c8456f;
+  --pistachio: #8dae5b;
+  --pistachio-deep: #5e7a33;
+  --teal: #12636b;
+  --teal-deep: #0c4a50;
+
+  /* Soft section background washes */
+  --wash-saffron: #fdf4e7;
+  --wash-pistachio: #f2f6ea;
+  --wash-rose: #fdf0f4;
 
   --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-body: 'DM Sans', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;

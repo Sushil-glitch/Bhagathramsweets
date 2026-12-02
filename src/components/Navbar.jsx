@@ -4,174 +4,205 @@ import { Menu, X } from 'lucide-react';
 import { business, navLinks } from '../data/business.js';
 import { ease } from '../motionPresets.js';
 
-function Brand({ onClick }) {
-  return (
-    <a href="#home" className="brand" onClick={onClick} aria-label={`${business.wordmark} home`}>
-      <span className="brand__word">{business.wordmark}</span>
-      <span className="brand__sub">{business.descriptor}</span>
-    </a>
-  );
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('home');
-  const toggleRef = useRef(null);
+  const [theme, setTheme] = useState('dark');
+  const [activeId, setActiveId] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const burgerRef = useRef(null);
   const menuRef = useRef(null);
 
-  // Morph the header once the hero has mostly scrolled past.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.55);
-    onScroll();
+    let rafId = null;
+
+    const updateNav = () => {
+      rafId = null;
+      const y = window.scrollY;
+      setScrolled(y > 32);
+
+      // Probe the section directly behind the navbar midpoint
+      const probeY = y > 32 ? 32 : 78;
+      const probeX = Math.floor(window.innerWidth / 2);
+      const stack = document.elementsFromPoint(probeX, probeY);
+
+      for (const el of stack) {
+        const themed = el.closest?.('[data-nav-theme]');
+        if (themed) {
+          const nextTheme = themed.getAttribute('data-nav-theme');
+          if (nextTheme === 'dark' || nextTheme === 'light') {
+            setTheme(nextTheme);
+          }
+          if (themed.id) {
+            setActiveId(themed.id);
+          }
+          break;
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateNav);
+      }
+    };
+
+    updateNav();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
-  // Highlight the section in view.
+  // Mobile menu: scroll lock, Escape, Tab trap, return focus
   useEffect(() => {
-    const els = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
-    if (!('IntersectionObserver' in window) || !els.length) return undefined;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    if (!mobileOpen) return undefined;
 
-  // Mobile menu: lock scroll, Escape to close, trap focus, restore focus.
-  useEffect(() => {
-    if (!open) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const menu = menuRef.current;
-    const focusables = () => menu.querySelectorAll('a[href], button:not([disabled])');
-    focusables()[0]?.focus();
 
-    const onKey = (e) => {
+    const focusableSelector = 'a[href], button:not([disabled])';
+    const focusFirst = () => {
+      const first = menuRef.current?.querySelector(focusableSelector);
+      first?.focus();
+    };
+    const timer = window.setTimeout(focusFirst, 40);
+
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        e.preventDefault();
+        setMobileOpen(false);
         return;
       }
-      if (e.key !== 'Tab') return;
-      const items = focusables();
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+      if (e.key === 'Tab' && menuRef.current) {
+        const items = Array.from(menuRef.current.querySelectorAll(focusableSelector));
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
-    document.addEventListener('keydown', onKey);
-    const toggle = toggleRef.current;
+
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
+      window.clearTimeout(timer);
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('keydown', onKey);
-      toggle?.focus();
+      window.removeEventListener('keydown', onKeyDown);
+      burgerRef.current?.focus();
     };
-  }, [open]);
-
-  // Close the menu if the viewport grows to desktop width.
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 960px)');
-    const onChange = (e) => e.matches && setOpen(false);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  const close = () => setOpen(false);
+  }, [mobileOpen]);
 
   return (
     <>
-      <header className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
-        <div className="container nav__inner">
-          <Brand />
-          <nav aria-label="Primary">
-            <ul className="nav__links">
-              {navLinks.map((l) => (
-                <li key={l.id}>
-                  <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <motion.header
+        className={`navbar ${scrolled ? 'is-scrolled' : ''}`}
+        data-theme={theme}
+        initial={{ opacity: 0, y: -14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease }}
+      >
+        <div className="nav-inner">
+          <a href="#home" className="nav-brand">
+            <span className="nav-wordmark">{business.wordmark}</span>
+            <span className="nav-descriptor">{business.descriptor}</span>
+          </a>
+
+          <nav className="nav-links" aria-label="Primary">
+            {navLinks.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className="nav-link"
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="nav-link-underline"
+                      transition={{ duration: 0.3, ease }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
-          <motion.a
-            href="#menu"
-            className="btn btn--ivory nav__cta"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Explore Menu
-          </motion.a>
-          <button
-            ref={toggleRef}
-            type="button"
-            className="nav__toggle"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <Menu size={22} aria-hidden="true" />
-          </button>
+
+          <div className="nav-actions">
+            <a href="#menu" className="nav-cta">
+              Explore Menu
+            </a>
+            <button
+              ref={burgerRef}
+              type="button"
+              className="nav-burger"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu size={24} />
+            </button>
+          </div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
-        {open && (
+        {mobileOpen && (
           <motion.div
-            id="mobile-menu"
+            id="mobile-nav-drawer"
             ref={menuRef}
             className="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Site menu"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease }}
+            aria-label="Site navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease }}
           >
-            <div className="mobile-menu__top">
-              <Brand onClick={close} />
+            <div className="mobile-menu-top">
+              <span className="nav-wordmark">{business.wordmark}</span>
               <button
                 type="button"
-                className="nav__toggle"
-                aria-label="Close menu"
-                onClick={close}
-                style={{ color: 'var(--ivory)' }}
+                className="mobile-menu-close"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileOpen(false)}
               >
-                <X size={22} aria-hidden="true" />
+                <X size={22} />
               </button>
             </div>
-            <ul className="mobile-menu__list">
-              {navLinks.map((l, i) => (
-                <motion.li
-                  key={l.id}
-                  initial={{ opacity: 0, x: -14 }}
+
+            <nav className="mobile-menu-links" aria-label="Mobile">
+              {navLinks.map((link, i) => (
+                <motion.a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`mobile-menu-link ${activeId === link.id ? 'is-active' : ''}`}
+                  initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, ease, delay: 0.08 + i * 0.05 }}
+                  transition={{ duration: 0.35, delay: 0.06 + i * 0.05, ease }}
+                  onClick={() => setMobileOpen(false)}
                 >
-                  <a href={`#${l.id}`} onClick={close}>
-                    {l.label}
-                  </a>
-                </motion.li>
+                  {link.label}
+                </motion.a>
               ))}
-            </ul>
-            <div className="mobile-menu__foot">
-              <a href="#menu" className="btn btn--gold" onClick={close}>
-                Explore Menu
-              </a>
+            </nav>
+
+            <div className="mobile-menu-foot">
               <p>{business.address.oneLine}</p>
             </div>
           </motion.div>

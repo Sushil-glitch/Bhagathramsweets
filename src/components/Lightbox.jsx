@@ -1,27 +1,45 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ease } from '../motionPresets.js';
 
-export default function Lightbox({ items, index, onClose, onNavigate }) {
-  const item = items[index];
-  const closeRef = useRef(null);
+export default function Lightbox({ items, activeIndex, onClose, onChange }) {
   const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
+  const current = isOpen ? items[activeIndex] : null;
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
 
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowLeft') onNavigate(-1);
-      else if (e.key === 'ArrowRight') onNavigate(1);
-      else if (e.key === 'Tab') {
-        const f = dialogRef.current?.querySelectorAll('button');
-        if (!f?.length) return;
-        const first = f[0];
-        const last = f[f.length - 1];
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 30);
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        onChange((activeIndex + 1) % items.length);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onChange((activeIndex - 1 + items.length) % items.length);
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(dialogRef.current.querySelectorAll('button:not([disabled])'));
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
@@ -31,66 +49,85 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
         }
       }
     };
-    document.addEventListener('keydown', onKey);
+
+    window.addEventListener('keydown', onKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose, onNavigate]);
+  }, [isOpen, activeIndex, items.length, onClose, onChange]);
 
   return (
-    <motion.div
-      ref={dialogRef}
-      className="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Image viewer: ${item.caption}`}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease }}
-      onClick={onClose}
-    >
-      <button ref={closeRef} type="button" className="lightbox__btn lightbox__close" aria-label="Close image" onClick={onClose}>
-        <X size={22} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        className="lightbox__btn lightbox__prev"
-        aria-label="Previous image"
-        onClick={(e) => {
-          e.stopPropagation();
-          onNavigate(-1);
-        }}
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        className="lightbox__btn lightbox__next"
-        aria-label="Next image"
-        onClick={(e) => {
-          e.stopPropagation();
-          onNavigate(1);
-        }}
-      >
-        <ChevronRight size={22} aria-hidden="true" />
-      </button>
+    <AnimatePresence>
+      {isOpen && current && (
+        <motion.div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.caption}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24, ease }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            ref={dialogRef}
+            className="lightbox-dialog"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.28, ease }}
+          >
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="lightbox-close"
+              aria-label="Close lightbox"
+              onClick={onClose}
+            >
+              <X size={20} />
+            </button>
 
-      <motion.figure
-        key={item.id}
-        className="lightbox__figure"
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35, ease }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img src={item.image.src} alt={item.image.alt} />
-        <figcaption>
-          {item.caption}
-          <small>{item.image.credit}</small>
-        </figcaption>
-      </motion.figure>
-    </motion.div>
+            <div className="lightbox-stage">
+              <button
+                type="button"
+                className="lightbox-nav"
+                aria-label="Previous photo"
+                onClick={() => onChange((activeIndex - 1 + items.length) % items.length)}
+              >
+                <ChevronLeft size={22} />
+              </button>
+
+              <div className="lightbox-img-wrap">
+                <img
+                  src={current.image.src}
+                  alt={current.image.alt}
+                  width={current.image.width}
+                  height={current.image.height}
+                />
+              </div>
+
+              <button
+                type="button"
+                className="lightbox-nav"
+                aria-label="Next photo"
+                onClick={() => onChange((activeIndex + 1) % items.length)}
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+
+            <div className="lightbox-meta">
+              <h3>{current.caption}</h3>
+              {current.image.credit && <p>{current.image.credit}</p>}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,138 +1,180 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import MenuCard from './MenuCard.jsx';
-import { categories, menuItems } from '../data/menu.js';
+import HoverPreview from './HoverPreview.jsx';
+import { categories, categoryMap, menuItems } from '../data/menu.js';
 import { ease } from '../motionPresets.js';
 
-const ALL = 'all';
+const allTab = { id: 'all', label: 'View all', color: '#5B1725', textOnColor: '#F8F2E8' };
+const tabs = [allTab, ...categories];
 
-export default function MenuSection() {
-  const [category, setCategory] = useState(ALL);
-  const [query, setQuery] = useState('');
+export default function MenuSection({ searchQuery, onSearchChange }) {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [preview, setPreview] = useState({ item: null, color: '#5B1725', pointer: null });
 
-  // Lets the favourites tiles pre-fill the search box.
-  useEffect(() => {
-    const onSearch = (e) => {
-      setCategory(ALL);
-      setQuery(e.detail || '');
-    };
-    window.addEventListener('menu:search', onSearch);
-    return () => window.removeEventListener('menu:search', onSearch);
-  }, []);
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return menuItems.filter((item) => {
+      const catMatch = activeCategory === 'all' || item.category === activeCategory;
+      const textMatch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        (categoryMap[item.category]?.label.toLowerCase().includes(q) ?? false);
+      return catMatch && textMatch;
+    });
+  }, [activeCategory, searchQuery]);
 
-  const labels = useMemo(() => Object.fromEntries(categories.map((c) => [c.id, c.label])), []);
+  const isEmptyCategory =
+    activeCategory !== 'all' &&
+    !searchQuery.trim() &&
+    menuItems.every((item) => item.category !== activeCategory);
 
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return menuItems.filter(
-      (i) => (category === ALL || i.category === category) && (!q || i.name.toLowerCase().includes(q)),
-    );
-  }, [category, query]);
-
-  const reset = () => {
-    setCategory(ALL);
-    setQuery('');
+  const handlePreviewStart = (item, color, pointer) => {
+    setPreview({ item, color, pointer });
   };
 
-  const activeLabel = category === ALL ? 'All items' : labels[category];
+  const handlePreviewMove = (pointer) => {
+    setPreview((prev) => (prev.item ? { ...prev, pointer } : prev));
+  };
+
+  const handlePreviewEnd = () => {
+    setPreview({ item: null, color: '#5B1725', pointer: null });
+  };
 
   return (
-    <section id="menu" className="section menu" aria-labelledby="menu-title">
+    <section id="menu" className="section menu-section" data-nav-theme="light">
       <div className="container">
-        <SectionHeading id="menu-title" eyebrow="Explore the menu" title="From Mithai to Chaat">
-          Browse by category or search by name.
-        </SectionHeading>
-        <p className="menu__notice" style={{ marginTop: '-1.8rem', marginBottom: '2.2rem' }}>
-          Sample listing for presentation. Items and availability are to be confirmed by the shop.
-        </p>
+        <SectionHeading
+          eyebrow="Our Menu"
+          title="Sweets, Snacks & Chaats"
+          subtitle="Browse our demo catalogue by category or search by name. Hover over any item to preview its dish."
+        />
 
-        <div className="menu__controls">
-          <div className="menu-search">
-            <Search size={18} aria-hidden="true" />
-            <label className="visually-hidden" htmlFor="menu-search">
-              Search the menu by name
+        <div className="menu-controls">
+          <div className="menu-search-wrap">
+            <Search size={18} className="menu-search-icon" aria-hidden="true" />
+            <label htmlFor="menu-search-input" className="sr-only">
+              Search menu items
             </label>
             <input
-              id="menu-search"
+              id="menu-search-input"
               type="search"
-              placeholder="Search e.g. Jalebi"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              autoComplete="off"
+              className="menu-search"
+              placeholder="Search gulab jamun, pani puri, samosa..."
+              value={searchQuery}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                if (e.target.value && activeCategory !== 'all') {
+                  setActiveCategory('all');
+                }
+              }}
             />
-            {query && (
-              <button type="button" aria-label="Clear search" onClick={() => setQuery('')}>
-                <X size={16} aria-hidden="true" />
+            {searchQuery && (
+              <button
+                type="button"
+                className="menu-search-clear"
+                aria-label="Clear search"
+                onClick={() => onSearchChange('')}
+              >
+                <X size={16} />
               </button>
             )}
           </div>
 
-          <div className="tabs" role="tablist" aria-label="Menu categories">
-            {[{ id: ALL, label: 'View all' }, ...categories].map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                id={`tab-${c.id}`}
-                aria-selected={category === c.id}
-                aria-controls="menu-panel"
-                className="tab"
-                onClick={() => setCategory(c.id)}
-              >
-                {c.label}
-              </button>
-            ))}
+          <div className="menu-tabs" role="tablist" aria-label="Menu categories">
+            {tabs.map((tab) => {
+              const isActive = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="menu-tabpanel"
+                  className={`menu-tab ${isActive ? 'is-active' : ''}`}
+                  style={{
+                    '--tab-color': tab.color,
+                    '--tab-text': tab.textOnColor,
+                  }}
+                  onClick={() => {
+                    setActiveCategory(tab.id);
+                    setPreview({ item: null, color: '#5B1725', pointer: null });
+                  }}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="menu-tab-pill"
+                      className="menu-tab-pill"
+                      transition={{ duration: 0.28, ease }}
+                    />
+                  )}
+                  <span className="menu-tab-label">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${category}`} aria-live="polite">
-          <span className="visually-hidden">
-            {activeLabel}: {visible.length} {visible.length === 1 ? 'item' : 'items'}
-          </span>
-          <AnimatePresence mode="wait" initial={false}>
-            {visible.length > 0 ? (
-              <motion.ul
-                key={`${category}-${query}`}
-                className="menu-list"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+        <div id="menu-tabpanel" role="tabpanel">
+          <AnimatePresence mode="wait">
+            {filtered.length > 0 ? (
+              <motion.div
+                key={`${activeCategory}-${searchQuery}`}
+                className="menu-grid"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease }}
               >
-                {visible.map((item) => (
+                {filtered.map((item) => (
                   <MenuCard
                     key={item.id}
                     item={item}
-                    categoryLabel={labels[item.category]}
-                    showCategory={category === ALL}
+                    category={categoryMap[item.category]}
+                    onPreviewStart={handlePreviewStart}
+                    onPreviewMove={handlePreviewMove}
+                    onPreviewEnd={handlePreviewEnd}
                   />
                 ))}
-              </motion.ul>
+              </motion.div>
             ) : (
               <motion.div
                 key="empty"
                 className="menu-empty"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease }}
+                transition={{ duration: 0.22, ease }}
               >
-                <h3>{query ? 'Nothing matched your search' : 'Items coming soon'}</h3>
                 <p>
-                  {query
-                    ? 'Try a different spelling, or browse a category.'
-                    : 'This category has no sample items yet. The shop can add them in the menu data file.'}
+                  {isEmptyCategory
+                    ? 'Items coming soon for this category.'
+                    : `No menu items matched "${searchQuery}".`}
                 </p>
-                <button type="button" className="btn btn--ghost" onClick={reset}>
+                <button
+                  type="button"
+                  className="btn btn-outline-dark"
+                  onClick={() => {
+                    setActiveCategory('all');
+                    onSearchChange('');
+                  }}
+                >
                   Show all items
                 </button>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
+
+        <p className="menu-disclaimer">
+          Demo menu listing. Availability, portion sizes and prices are to be confirmed by the store.
+        </p>
       </div>
+
+      <HoverPreview item={preview.item} color={preview.color} pointer={preview.pointer} />
     </section>
   );
 }

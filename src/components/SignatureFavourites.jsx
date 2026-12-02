@@ -1,49 +1,125 @@
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import Photo from './Photo.jsx';
 import { images } from '../data/images.js';
 import { fadeUp, stagger, viewOnce } from '../motionPresets.js';
 
-// "Signature favourites" is a proposed label, not a bestseller claim. Rename freely.
 const favourites = [
-  { name: 'Gulab Jamun', category: 'Sweets', image: images.gulabJamun, text: 'Soft, syrup-soaked and made for sharing.', menuQuery: 'Gulab' },
-  { name: 'Jalebi', category: 'Sweets', image: images.jalebi, text: 'Golden spirals with a crisp bite and sweet finish.', menuQuery: 'Jalebi' },
-  { name: 'Kaju Katli', category: 'Sweets', image: images.kajuKatli, text: 'Smooth, elegant and a gifting classic.', menuQuery: 'Kaju' },
-  { name: 'Ghee Mysore Pak', category: 'Sweets', image: images.mysorePak, text: 'A rich South Indian favourite.', menuQuery: 'Mysore' },
-  { name: 'Samosa', category: 'Snacks', image: images.samosa, text: 'Crisp, savoury and always welcome with chai.', menuQuery: 'Samosa' },
-  { name: 'Pani Puri', category: 'Chaats', image: images.chaat, text: 'Crunch, tang and spice in a single bite.', menuQuery: 'Pani' },
+  {
+    id: 'fav-gulab',
+    name: 'Gulab Jamun',
+    searchQuery: 'Gulab Jamoon',
+    category: 'Sweets & Bengali',
+    description: 'Soft milk-solid dumplings steeped in fragrant sugar syrup.',
+    image: images.gulabJamun,
+    accent: '#C8456F',
+    chipText: '#FFFFFF',
+  },
+  {
+    id: 'fav-jalebi',
+    name: 'Jalebi',
+    searchQuery: 'Jalebi',
+    category: 'Sweets & Bengali',
+    description: 'Crisp golden spirals soaked in warm, sweet syrup.',
+    image: images.jalebi,
+    accent: '#E8801F',
+    chipText: '#FFFFFF',
+  },
+  {
+    id: 'fav-kaju',
+    name: 'Kaju Katli',
+    searchQuery: 'Kaju Katli',
+    category: 'Sweets & Bengali',
+    description: 'Smooth, diamond-cut cashew fudge with delicate richness.',
+    image: images.kajuKatli,
+    accent: '#C49A55',
+    chipText: '#292321',
+  },
+  {
+    id: 'fav-mysore',
+    name: 'Ghee Mysore Pak',
+    searchQuery: 'Ghee Mysore Pak',
+    category: 'Sweets & Bengali',
+    description: 'A classic South Indian gram-flour sweet associated with Karnataka.',
+    image: images.mysorePak,
+    accent: '#F4B63A',
+    chipText: '#292321',
+  },
+  {
+    id: 'fav-samosa',
+    name: 'Samosa',
+    searchQuery: 'Mini Samosa',
+    category: 'Snacks',
+    description: 'Flaky, golden pastry triangles with a spiced savoury filling.',
+    image: images.samosa,
+    accent: '#12636B',
+    chipText: '#FFFFFF',
+  },
+  {
+    id: 'fav-panipuri',
+    name: 'Pani Puri',
+    searchQuery: 'Pani Puri',
+    category: 'Chaats',
+    description: 'Crisp hollow puris served with spiced potato and tangy water.',
+    image: images.chaat,
+    accent: '#6E913D',
+    chipText: '#FFFFFF',
+  },
 ];
 
-export default function SignatureFavourites() {
+export default function SignatureFavourites({ onSelectFavourite }) {
   return (
-    <section className="section favourites" aria-labelledby="fav-title">
+    <section id="favourites" className="section favourites-section" data-nav-theme="light">
+      <div
+        className="blob"
+        style={{
+          width: 340,
+          height: 340,
+          background: 'rgba(244, 182, 58, 0.35)',
+          top: '-60px',
+          right: '-80px',
+        }}
+        aria-hidden="true"
+      />
       <div className="container">
-        <SectionHeading id="fav-title" eyebrow="Signature favourites" title="Made for Every Craving">
-          A few familiar names from the counter, from festive mithai to everyday chaat.
-        </SectionHeading>
+        <SectionHeading
+          eyebrow="Signature Favourites"
+          title="Made for Every Craving"
+          subtitle="A proposed selection from our sweets, snacks and chaat counters. Click any tile to jump straight to it in the menu."
+        />
+
         <motion.div
           className="fav-grid"
-          variants={stagger(0.09)}
+          variants={stagger(0.08)}
           initial="hidden"
           whileInView="show"
           viewport={viewOnce}
         >
-          {favourites.map((f) => (
-            <motion.a
-              key={f.name}
-              href="#menu"
-              className={`fav-tile${f.image.src ? '' : ' fav-tile--empty'}`}
+          {favourites.map((item) => (
+            <motion.button
+              key={item.id}
+              type="button"
+              className="fav-card"
               variants={fadeUp}
-              aria-label={`${f.name}, see in menu`}
-              onClick={() => window.dispatchEvent(new CustomEvent('menu:search', { detail: f.menuQuery }))}
+              style={{
+                '--fav-accent': item.accent,
+                '--fav-chip-text': item.chipText,
+              }}
+              onClick={() => onSelectFavourite(item.searchQuery)}
             >
-              <Photo image={f.image} sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw" />
-              <div className="fav-tile__body">
-                <span className="fav-tile__cat">{f.category}</span>
-                <h3>{f.name}</h3>
-                <p>{f.text}</p>
+              <div className="fav-media">
+                <span className="fav-chip">{item.category}</span>
+                <Photo image={item.image} label={item.name} />
               </div>
-            </motion.a>
+              <div className="fav-body">
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                <span className="fav-cue">
+                  Find in menu <ArrowRight size={14} />
+                </span>
+              </div>
+            </motion.button>
           ))}
         </motion.div>
       </div>
