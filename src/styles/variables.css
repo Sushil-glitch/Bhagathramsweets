@@ -1,0 +1,26 @@
+:root {
+  --maroon: #5b1725;
+  --wine: #351018;
+  --gold: #c49a55;
+  --gold-soft: #e6d3ad;
+  --ivory: #f8f2e8;
+  --cream: #fffdf8;
+  --sage: #78836a;
+  --charcoal: #292321;
+  --muted: #6b605a;
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max: 1240px;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --radius: 4px;
+
+  --announce-h: 36px;
+  --nav-h: 84px;
+  --nav-h-scrolled: 64px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-soft: 0 18px 40px -22px rgba(53, 16, 24, 0.45);
+}
