@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bhagathram Sweets, Chaats &amp; Fast Food | Since 1948 · Commercial Street, Bengaluru</title>
+    <title>Bhagathram Sweets, Chaats &amp; Fast Foods | Since 1948 · Shivaji Nagar, Bengaluru</title>
     <meta
       name="description"
-      content="Bhagathram Sweets, Chaats & Fast Food — a Commercial Street landmark since 1948 in Shivaji Nagar, Bengaluru. Interactive sweet plates, traditional mithai, chaats and snacks."
+      content="Bhagathram Sweets, Chaats & Fast Foods — a Commercial Street landmark since 1948 in Shivaji Nagar, Bengaluru. Pure ghee sweets, chaats, snacks and interactive brass plate serving."
     />
     <meta name="theme-color" content="#5B1725" />
 
@@ -16,23 +16,30 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
+    <!-- Preload primary hero image -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG?width=1600"
+    />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bhagathram Sweets, Chaats &amp; Fast Food | Since 1948" />
+    <meta property="og:title" content="Bhagathram Sweets, Chaats &amp; Fast Foods | Since 1948" />
     <meta
       property="og:description"
-      content="A Commercial Street landmark since 1948. Serve a sweet, explore our menu, and visit us in Shivaji Nagar, Bengaluru."
+      content="A Commercial Street landmark since 1948. Serve a sweet, explore our menu with real dish photography, and visit us in Shivaji Nagar, Bengaluru."
     />
     <meta
       property="og:image"
-      content="https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG?width=800"
+      content="https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG?width=1600"
     />
 
-    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Jost -->
+    <!-- Google Fonts: Playfair Display, DM Sans, Great Vibes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&display=swap"
       rel="stylesheet"
     />
 
@@ -41,7 +48,7 @@
       {
         "@context": "https://schema.org",
         "@type": "Bakery",
-        "name": "Bhagathram Sweets, Chaats & Fast Food",
+        "name": "Bhagathram Sweets, Chaats & Fast Foods",
         "foundingDate": "1948",
         "telephone": "+91 99801 16903",
         "openingHours": "Mo-Su 10:30-21:00",
@@ -63,30 +70,36 @@
 
     <style>
       :root {
-        --maroon: #5B1725;
-        --maroon-deep: #370A14;
-        --gold: #C9A24B;
-        --gold-soft: #E7CF93;
-        --ivory: #FBF4E4;
-        --paper: #F3E6C8;
-        --saffron: #E58A1F;
+        --maroon-900: #3A0C16;
+        --maroon-700: #5B1725;
+        --gold-500: #C9993A;
+        --gold-300: #E8C77A;
+        --saffron: #E8892B;
+        --cream-50: #FFF8EC;
+        --paper: #F4E7CE;
         --ink: #2A1A14;
         --muted: #654C42;
 
         --font-display: 'Playfair Display', Georgia, serif;
-        --font-serif: 'Cormorant Garamond', Georgia, serif;
-        --font-body: 'Jost', system-ui, -apple-system, sans-serif;
+        --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+        --font-script: 'Great Vibes', cursive;
 
         --max: 1200px;
         --gutter: clamp(1.2rem, 4.5vw, 3rem);
-        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
         --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --shadow-warm: 0 20px 50px -20px rgba(91, 23, 37, 0.45);
       }
 
       *,
       *::before,
       *::after {
         box-sizing: border-box;
+      }
+
+      ::selection {
+        background: var(--maroon-700);
+        color: var(--gold-300);
       }
 
       html {
@@ -101,7 +114,7 @@
         font-size: 16px;
         line-height: 1.7;
         color: var(--ink);
-        background: var(--ivory);
+        background: var(--cream-50);
         -webkit-font-smoothing: antialiased;
         overflow-x: clip;
       }
@@ -135,8 +148,13 @@
       }
 
       :focus-visible {
-        outline: 2px solid var(--gold);
+        outline: 2px solid var(--gold-500);
         outline-offset: 3px;
+      }
+
+      section[id],
+      footer[id] {
+        scroll-margin-top: 76px;
       }
 
       .container {
@@ -148,76 +166,78 @@
 
       .section {
         position: relative;
-        padding-block: clamp(64px, 8.5vw, 118px);
+        padding-block: clamp(64px, 8.5vw, 114px);
         overflow: clip;
       }
 
-      .jaali-bg {
-        background-color: var(--maroon-deep);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      /* Subtle gold mandala / rangoli SVG background pattern (5% opacity) */
+      .mandala-bg-light {
+        background-color: var(--cream-50);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C9993A' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='48' cy='48' r='34'/%3E%3Ccircle cx='48' cy='48' r='20' stroke-dasharray='3 3'/%3E%3Cpath d='M48 6 L56 40 L90 48 L56 56 L48 90 L40 56 L6 48 L40 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      .mandala-bg-dark {
+        background-color: var(--maroon-900);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E8C77A' stroke-opacity='0.06' stroke-width='1'%3E%3Ccircle cx='48' cy='48' r='34'/%3E%3Ccircle cx='48' cy='48' r='20' stroke-dasharray='3 3'/%3E%3Cpath d='M48 6 L56 40 L90 48 L56 56 L48 90 L40 56 L6 48 L40 40 Z'/%3E%3C/g%3E%3C/svg%3E");
       }
 
       .eyebrow {
         display: inline-block;
-        font-size: 0.75rem;
+        font-size: 0.76rem;
         font-weight: 600;
-        letter-spacing: 0.25em;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--gold);
+        color: var(--gold-500);
       }
 
+      /* Centered Section Heading with draw-in SVG ornamental divider */
       .section-heading {
+        text-align: center;
         max-width: 680px;
-        margin-bottom: clamp(1.85rem, 4vw, 3rem);
+        margin-inline: auto;
+        margin-bottom: clamp(2rem, 4.2vw, 3.25rem);
       }
 
       .section-heading h2 {
-        margin-top: 0.55rem;
+        margin-top: 0.5rem;
         font-family: var(--font-display);
         font-weight: 700;
-        font-size: clamp(2rem, 4vw, 3.05rem);
-        line-height: 1.12;
-        color: var(--maroon);
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.14;
+        color: var(--maroon-700);
       }
 
       .section-dark .section-heading h2 {
-        color: var(--ivory);
+        color: var(--cream-50);
       }
 
       .section-heading p {
         margin-top: 0.75rem;
         color: var(--muted);
-        max-width: 56ch;
       }
 
       .section-dark .section-heading p {
-        color: rgba(251, 244, 228, 0.82);
+        color: rgba(255, 248, 236, 0.82);
       }
 
-      .gold-divider {
-        display: flex;
-        align-items: center;
-        gap: 0.85rem;
-        margin-block: 1.35rem;
-        max-width: 300px;
+      .ornament-divider {
+        width: 180px;
+        height: 22px;
+        margin: 0.9rem auto 0;
+        color: var(--gold-500);
       }
 
-      .gold-divider::before,
-      .gold-divider::after {
-        content: '';
-        flex: 1;
-        height: 4px;
-        border-top: 1px solid var(--gold);
-        border-bottom: 1px solid rgba(201, 162, 75, 0.55);
+      .ornament-line {
+        stroke-dasharray: 70;
+        stroke-dashoffset: 70;
+        transition: stroke-dashoffset 0.9s var(--ease);
       }
 
-      .gold-divider svg {
-        width: 16px;
-        height: 16px;
-        color: var(--gold);
-        flex-shrink: 0;
+      .is-visible .ornament-line {
+        stroke-dashoffset: 0;
       }
 
+      /* Buttons */
       .btn {
         position: relative;
         overflow: hidden;
@@ -227,62 +247,79 @@
         gap: 0.5rem;
         min-height: 46px;
         padding: 0.75rem 1.65rem;
-        border-radius: 2px;
+        border-radius: 999px;
         font-size: 0.88rem;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+      }
+
+      .btn:hover {
+        transform: scale(1.03);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
       }
 
       .btn-gold {
-        background: var(--gold);
-        color: var(--maroon-deep);
-        border: 1px solid var(--gold);
+        background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+        color: var(--maroon-900);
+        border: 1px solid var(--gold-300);
+        box-shadow: 0 10px 26px -10px rgba(201, 153, 58, 0.65);
       }
 
       .btn-gold:hover {
-        background: var(--gold-soft);
-        border-color: var(--gold-soft);
-        transform: translateY(-2px);
+        box-shadow: 0 14px 32px -8px rgba(232, 199, 122, 0.75);
+      }
+
+      .btn-shimmer::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+        transform: translateX(-120%);
+        animation: btnShimmer 4s var(--ease) infinite;
       }
 
       .btn-outline-gold {
         background: transparent;
-        color: var(--gold-soft);
-        border: 1px solid var(--gold);
+        color: var(--gold-300);
+        border: 1.5px solid var(--gold-500);
       }
 
       .btn-outline-gold:hover {
-        background: var(--gold);
-        color: var(--maroon-deep);
-        transform: translateY(-2px);
+        background: var(--gold-500);
+        color: var(--maroon-900);
       }
 
       .btn-outline-maroon {
         background: transparent;
-        color: var(--maroon);
-        border: 1px solid var(--maroon);
+        color: var(--maroon-700);
+        border: 1.5px solid var(--maroon-700);
       }
 
       .btn-outline-maroon:hover {
-        background: var(--maroon);
-        color: var(--ivory);
-        transform: translateY(-2px);
+        background: var(--maroon-700);
+        color: var(--cream-50);
       }
 
+      /* Branded fallback tile */
       .img-fallback {
         width: 100%;
         height: 100%;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 0.75rem;
+        gap: 0.45rem;
+        padding: 1rem;
         text-align: center;
-        background: linear-gradient(135deg, var(--maroon), var(--gold));
-        color: var(--ivory);
+        background: radial-gradient(circle at 30% 30%, var(--maroon-700), var(--maroon-900));
+        color: var(--gold-300);
         font-family: var(--font-display);
-        font-size: 1rem;
+        font-size: 1.05rem;
         font-weight: 700;
       }
 
@@ -293,13 +330,13 @@
         position: fixed;
         inset: 0;
         z-index: 999;
-        background: var(--maroon-deep);
+        background: var(--maroon-900);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1.1rem;
-        color: var(--ivory);
+        gap: 1rem;
+        color: var(--cream-50);
         transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
       }
 
@@ -310,16 +347,16 @@
       }
 
       .diya-wrap {
-        width: 72px;
-        height: 72px;
-        filter: drop-shadow(0 0 18px rgba(229, 138, 31, 0.55));
+        width: 68px;
+        height: 68px;
+        filter: drop-shadow(0 0 18px rgba(232, 137, 43, 0.6));
       }
 
       .preloader-title {
         font-family: var(--font-display);
-        font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+        font-size: clamp(1.35rem, 3.5vw, 1.85rem);
         letter-spacing: 0.14em;
-        color: var(--gold-soft);
+        color: var(--gold-300);
         text-transform: uppercase;
       }
 
@@ -332,19 +369,19 @@
         left: 0;
         right: 0;
         z-index: 120;
-        padding-block: 1.1rem;
-        color: var(--ivory);
+        padding-block: 1.05rem;
+        color: var(--cream-50);
         background: transparent;
-        transition: background-color 0.32s var(--ease), padding-block 0.32s var(--ease), box-shadow 0.32s var(--ease);
+        transition: background-color 0.32s var(--ease), padding-block 0.32s var(--ease), border-color 0.32s var(--ease);
+        border-bottom: 1px solid transparent;
       }
 
       .navbar.is-scrolled {
-        padding-block: 0.7rem;
-        background: rgba(55, 10, 20, 0.92);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
-        border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+        padding-block: 0.68rem;
+        background: rgba(58, 12, 22, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(201, 153, 58, 0.45);
       }
 
       .nav-inner {
@@ -365,15 +402,15 @@
         font-weight: 900;
         font-size: 1.32rem;
         letter-spacing: 0.14em;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       .nav-est {
         font-size: 0.64rem;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: rgba(251, 244, 228, 0.75);
-        margin-top: 0.2rem;
+        color: rgba(255, 248, 236, 0.78);
+        margin-top: 0.18rem;
       }
 
       .nav-links {
@@ -391,21 +428,21 @@
         position: relative;
       }
 
+      /* Center-growing gold underline */
       .nav-links a::after {
         content: '';
         position: absolute;
-        left: 0;
-        right: 0;
+        left: 50%;
+        right: 50%;
         bottom: 0;
         height: 1.5px;
-        background: var(--gold);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.25s var(--ease);
+        background: var(--gold-300);
+        transition: left 0.28s var(--ease), right 0.28s var(--ease);
       }
 
       .nav-links a:hover::after {
-        transform: scaleX(1);
+        left: 0;
+        right: 0;
       }
 
       .nav-actions {
@@ -416,7 +453,7 @@
 
       .nav-call {
         min-height: 44px;
-        padding: 0.5rem 1.2rem;
+        padding: 0.48rem 1.2rem;
         font-size: 0.8rem;
       }
 
@@ -426,8 +463,8 @@
         height: 44px;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(201, 162, 75, 0.4);
-        border-radius: 2px;
+        border: 1px solid rgba(201, 153, 58, 0.45);
+        border-radius: 4px;
       }
 
       @media (max-width: 860px) {
@@ -444,19 +481,21 @@
         position: fixed;
         inset: 0;
         z-index: 260;
-        background: var(--maroon-deep);
-        color: var(--ivory);
+        background: var(--maroon-900);
+        color: var(--cream-50);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         padding: 1.5rem var(--gutter) 2.5rem;
         opacity: 0;
+        transform: translateX(100%);
         visibility: hidden;
-        transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+        transition: opacity 0.32s var(--ease), transform 0.35s var(--ease), visibility 0.32s var(--ease);
       }
 
       .mobile-menu.is-open {
         opacity: 1;
+        transform: translateX(0);
         visibility: visible;
       }
 
@@ -472,7 +511,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(201, 162, 75, 0.45);
+        border: 1px solid rgba(201, 153, 58, 0.45);
+        border-radius: 4px;
       }
 
       .mobile-menu-nav {
@@ -490,291 +530,290 @@
       }
 
       .mobile-menu-foot {
-        border-top: 1px solid rgba(201, 162, 75, 0.25);
+        border-top: 1px solid rgba(201, 153, 58, 0.25);
         padding-top: 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.65rem;
         font-size: 0.9rem;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       /* =====================================================================
-         1. Interactive Hero
+         2. NEW Alternative Hero (Split Desktop / Stacked Mobile)
          ===================================================================== */
       .hero {
         position: relative;
         min-height: 100svh;
-        padding-top: 6.5rem;
+        padding-top: 5.75rem;
         padding-bottom: 4.5rem;
         display: flex;
         flex-direction: column;
-        align-items: center;
         justify-content: center;
-        background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 55%, var(--maroon-deep) 100%);
-        color: var(--ivory);
+        background: linear-gradient(155deg, var(--maroon-900) 0%, var(--maroon-700) 58%, var(--maroon-900) 100%);
+        color: var(--cream-50);
         overflow: hidden;
       }
 
-      .hero-bg {
-        position: absolute;
-        inset: -5%;
-        z-index: 0;
-        will-change: transform;
-      }
-
-      .hero-bg img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.5;
-      }
-
-      .hero-overlay {
+      .hero-gold-dust {
         position: absolute;
         inset: 0;
+        pointer-events: none;
+        overflow: hidden;
         z-index: 1;
-        background: radial-gradient(circle at 50% 45%, rgba(91, 23, 37, 0.58) 0%, rgba(55, 10, 20, 0.88) 75%);
       }
 
-      .hero-spotlight {
+      .dust-dot {
         position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        background: radial-gradient(
-          420px circle at var(--spot-x, 50%) var(--spot-y, 45%),
-          rgba(229, 138, 31, 0.22),
-          rgba(201, 162, 75, 0.08) 45%,
-          transparent 72%
-        );
-      }
-
-      .hero-mandala {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: min(740px, 105vw);
-        height: min(740px, 105vw);
-        transform: translate(-50%, -50%);
-        color: var(--gold);
-        opacity: 0.08;
-        pointer-events: none;
-        z-index: 2;
-      }
-
-      .hero-petals {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 2;
-      }
-
-      .petal {
-        position: absolute;
-        top: -40px;
-        width: 15px;
-        height: 15px;
-        opacity: 0.48;
-      }
-
-      /* Floating Sweet Orbs */
-      .hero-orbs {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        pointer-events: none;
-      }
-
-      .sweet-orb {
-        position: absolute;
-        pointer-events: auto;
-        width: clamp(92px, 10vw, 132px);
-        height: clamp(92px, 10vw, 132px);
+        bottom: -12px;
         border-radius: 50%;
-        padding: 4px;
-        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-        transition: box-shadow 0.3s var(--ease);
-        will-change: transform;
-      }
-
-      .sweet-orb:hover {
-        box-shadow: 0 22px 44px rgba(229, 138, 31, 0.42), 0 0 0 3px rgba(231, 207, 147, 0.45);
-      }
-
-      .sweet-orb-inner {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        overflow: hidden;
-        position: relative;
-        background: var(--maroon);
-      }
-
-      .sweet-orb-inner img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s var(--ease);
-      }
-
-      .sweet-orb:hover .sweet-orb-inner img {
-        transform: scale(1.1);
-      }
-
-      .sweet-orb-tip {
-        position: absolute;
-        left: 50%;
-        bottom: -1.8rem;
-        transform: translateX(-50%) translateY(4px);
-        white-space: nowrap;
-        padding: 0.22rem 0.6rem;
-        border-radius: 2px;
-        background: var(--maroon-deep);
-        border: 1px solid var(--gold);
-        color: var(--gold-soft);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
+        background: var(--gold-300);
         opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
       }
 
-      .sweet-orb:hover .sweet-orb-tip,
-      .sweet-orb:focus-visible .sweet-orb-tip {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      .orb-1 { top: 20%; left: 7%; }
-      .orb-2 { bottom: 18%; left: 10%; }
-      .orb-3 { top: 18%; right: 8%; }
-      .orb-4 { bottom: 20%; right: 9%; }
-      .orb-5 { top: 52%; right: 4%; }
-
-      @media (max-width: 1024px) {
-        .orb-2,
-        .orb-5 {
-          display: none;
-        }
-        .orb-1 { top: 14%; left: 5%; width: 78px; height: 78px; }
-        .orb-3 { top: 14%; right: 5%; width: 78px; height: 78px; }
-        .orb-4 { bottom: 10%; right: 8%; width: 82px; height: 82px; }
-      }
-
-      @media (max-width: 640px) {
-        .hero-orbs {
-          position: relative;
-          inset: auto;
-          margin-top: 2rem;
-          display: flex;
-          justify-content: center;
-          gap: 1.1rem;
-        }
-        .sweet-orb {
-          position: relative;
-          top: auto;
-          left: auto;
-          right: auto;
-          bottom: auto;
-          width: 78px;
-          height: 78px;
-        }
-      }
-
-      .hero-center {
+      .hero-grid {
         position: relative;
-        z-index: 4;
-        max-width: 700px;
-        padding-inline: var(--gutter);
-        text-align: center;
-        display: flex;
-        flex-direction: column;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(2.25rem, 5vw, 4.5rem);
         align-items: center;
-        will-change: transform;
+        padding-bottom: 2.5rem;
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-visual {
+          order: -1;
+        }
       }
 
       .hero-title {
-        margin-top: 0.9rem;
+        margin-top: 0.85rem;
         font-family: var(--font-display);
         font-weight: 900;
-        font-size: clamp(2.65rem, 6vw, 4.9rem);
+        font-size: clamp(2.45rem, 5.2vw, 4.45rem);
         line-height: 1.06;
-        color: var(--ivory);
+        color: var(--cream-50);
       }
 
-      .hero-title em {
-        font-style: italic;
-        color: var(--gold-soft);
-      }
-
-      .word-mask {
+      .hero-word-mask {
         display: inline-block;
         overflow: hidden;
         vertical-align: bottom;
         padding-bottom: 0.08em;
-        margin-right: 0.22em;
+        margin-right: 0.2em;
       }
 
-      .word-mask:last-child {
-        margin-right: 0;
-      }
-
-      .word-inner {
+      .hero-word {
         display: inline-block;
       }
 
-      .hero-sub {
-        font-family: var(--font-serif);
+      .hero-gold-word {
+        background: linear-gradient(95deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--saffron) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
         font-style: italic;
-        font-size: clamp(1.18rem, 2vw, 1.48rem);
-        color: var(--gold-soft);
-        max-width: 44ch;
+      }
+
+      .hero-script-tag {
+        margin-top: 0.9rem;
+        font-family: var(--font-script);
+        font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+        color: var(--gold-300);
+        line-height: 1.25;
+      }
+
+      .hero-sub {
+        margin-top: 0.7rem;
+        font-size: 1.02rem;
+        color: rgba(255, 248, 236, 0.86);
+        max-width: 48ch;
+      }
+
+      @media (max-width: 920px) {
+        .hero-sub {
+          margin-inline: auto;
+        }
       }
 
       .hero-actions {
-        margin-top: 1.85rem;
+        margin-top: 1.75rem;
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.9rem;
+        gap: 0.85rem;
+      }
+
+      @media (max-width: 920px) {
+        .hero-actions {
+          justify-content: center;
+        }
+      }
+
+      .trust-strip {
+        margin-top: 1.65rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.35rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--gold-300);
+      }
+
+      @media (max-width: 920px) {
+        .trust-strip {
+          justify-content: center;
+        }
+      }
+
+      .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      /* Mughal-arch hero frame + 3 floating sweet orbs */
+      .hero-visual {
+        position: relative;
+        max-width: 430px;
+        width: 100%;
+        margin-inline: auto;
+      }
+
+      .hero-arch {
+        position: relative;
+        padding: 12px;
+        border: 1.5px solid var(--gold-500);
+        border-radius: 220px 220px 14px 14px;
+        background: rgba(58, 12, 22, 0.55);
+        box-shadow: 0 28px 60px -15px rgba(20, 4, 8, 0.65), 0 0 36px rgba(201, 153, 58, 0.22);
+      }
+
+      .hero-arch-inner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 208px 208px 8px 8px;
+        aspect-ratio: 4 / 5;
+        background: var(--maroon-900);
+      }
+
+      .hero-arch-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-arch-vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(58, 12, 22, 0.08) 45%, rgba(58, 12, 22, 0.52) 100%);
+        pointer-events: none;
+      }
+
+      .float-sweet {
+        position: absolute;
+        width: clamp(78px, 8.5vw, 108px);
+        height: clamp(78px, 8.5vw, 108px);
+        border-radius: 50%;
+        padding: 4px;
+        background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+        box-shadow: 0 16px 32px rgba(20, 4, 8, 0.55);
+        z-index: 4;
+        will-change: transform;
+      }
+
+      .float-sweet-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background: var(--maroon-900);
+      }
+
+      .float-sweet-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .float-sweet-tip {
+        position: absolute;
+        left: 50%;
+        bottom: -1.65rem;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        background: var(--maroon-900);
+        border: 1px solid var(--gold-500);
+        color: var(--gold-300);
+        font-size: 0.7rem;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s var(--ease);
+      }
+
+      .float-sweet:hover .float-sweet-tip {
+        opacity: 1;
+      }
+
+      .fs-1 { top: 10%; left: -12%; }
+      .fs-2 { bottom: 14%; left: -10%; }
+      .fs-3 { top: 24%; right: -10%; }
+
+      @media (max-width: 640px) {
+        .hero-visual {
+          max-width: 300px;
+        }
+        .float-sweet {
+          width: 68px;
+          height: 68px;
+        }
+        .fs-1 { left: -6%; }
+        .fs-2 { left: -4%; }
+        .fs-3 { right: -6%; }
       }
 
       .scroll-cue {
         position: absolute;
-        bottom: 1.4rem;
+        bottom: 3.4rem;
         left: 50%;
         transform: translateX(-50%);
         z-index: 4;
         font-size: 0.72rem;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: rgba(231, 207, 147, 0.78);
-        display: flex;
+        color: rgba(232, 199, 122, 0.85);
+        display: inline-flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.35rem;
+        gap: 0.25rem;
       }
 
-      @media (max-width: 640px) {
+      @media (max-width: 920px) {
         .scroll-cue {
           display: none;
         }
       }
 
-      /* =====================================================================
-         2. Rolling Menu (Gold Marquee Strip)
-         ===================================================================== */
-      .marquee {
-        background: var(--gold);
-        color: var(--maroon-deep);
-        padding-block: 0.85rem;
+      /* Marquee strip at the very bottom of the hero */
+      .hero-marquee {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--gold-500));
+        color: var(--maroon-900);
+        padding-block: 0.65rem;
         overflow: hidden;
-        border-top: 1px solid var(--gold-soft);
-        border-bottom: 1px solid var(--maroon);
+        border-top: 1px solid rgba(255, 248, 236, 0.5);
       }
 
       .marquee-track {
@@ -785,38 +824,33 @@
       .marquee-group {
         display: flex;
         align-items: center;
-        gap: 1.6rem;
-        padding-right: 1.6rem;
+        gap: 1.5rem;
+        padding-right: 1.5rem;
       }
 
       .marquee-item {
-        font-family: var(--font-serif);
+        font-family: var(--font-display);
         font-style: italic;
-        font-weight: 600;
-        font-size: 1.25rem;
-        letter-spacing: 0.03em;
+        font-weight: 700;
+        font-size: 1.05rem;
         white-space: nowrap;
       }
 
       .marquee-diamond {
-        color: var(--maroon);
-        font-size: 0.85rem;
+        color: var(--maroon-700);
+        font-size: 0.8rem;
       }
 
       /* =====================================================================
-         3. Choose Your Plate (Signature Interactive Brass Plates)
+         Choose Your Plate (Brass Plates)
          ===================================================================== */
-      .plates-section {
-        background: var(--ivory);
-      }
-
       .plates-toolbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 1rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.85rem;
       }
 
       .plates-hint {
@@ -831,15 +865,15 @@
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--maroon);
+        color: var(--maroon-700);
         border: 1px solid rgba(91, 23, 37, 0.3);
-        border-radius: 2px;
+        border-radius: 999px;
         transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
       }
 
       .clear-plates-btn:hover {
-        background: var(--maroon);
-        color: var(--ivory);
+        background: var(--maroon-700);
+        color: var(--cream-50);
       }
 
       .plates-grid {
@@ -874,11 +908,8 @@
         aspect-ratio: 1 / 1;
         border-radius: 50%;
         padding: 14px;
-        background: radial-gradient(circle at 32% 28%, #f4df9e 0%, #c9a24b 48%, #9b7326 100%);
-        box-shadow:
-          0 14px 28px -10px rgba(55, 10, 20, 0.32),
-          inset 0 2px 6px rgba(255, 250, 230, 0.7),
-          inset 0 -4px 8px rgba(78, 52, 12, 0.45);
+        background: radial-gradient(circle at 32% 28%, #f4df9e 0%, #c9993a 48%, #9b7326 100%);
+        box-shadow: var(--shadow-warm), inset 0 2px 6px rgba(255, 250, 230, 0.7);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -886,10 +917,7 @@
       }
 
       .brass-plate:hover {
-        transform: translateY(-4px) scale(1.02);
-        box-shadow:
-          0 20px 36px -10px rgba(91, 23, 37, 0.38),
-          inset 0 2px 6px rgba(255, 250, 230, 0.8);
+        transform: translateY(-5px) scale(1.02);
       }
 
       .plate-well {
@@ -898,7 +926,7 @@
         height: 100%;
         border-radius: 50%;
         background: radial-gradient(circle at 50% 45%, #fff9eb 0%, #ead6aa 75%, #cfa95a 100%);
-        box-shadow: inset 0 5px 14px rgba(55, 10, 20, 0.22);
+        box-shadow: inset 0 5px 14px rgba(58, 12, 22, 0.22);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -913,15 +941,15 @@
         top: -6px;
         right: 8%;
         z-index: 4;
-        background: var(--maroon);
-        color: var(--gold-soft);
-        border: 1px solid var(--gold);
+        background: var(--maroon-700);
+        color: var(--gold-300);
+        border: 1px solid var(--gold-500);
         padding: 0.16rem 0.55rem;
         font-size: 0.65rem;
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        border-radius: 2px;
+        border-radius: 999px;
       }
 
       .plate-label {
@@ -935,7 +963,7 @@
         font-family: var(--font-display);
         font-size: clamp(0.95rem, 1.5vw, 1.18rem);
         line-height: 1.2;
-        color: var(--maroon);
+        color: var(--maroon-700);
       }
 
       .plate-label span {
@@ -1009,7 +1037,7 @@
         width: 18px;
         height: 28px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(251, 244, 228, 0.75) 0%, transparent 72%);
+        background: radial-gradient(circle, rgba(255, 248, 236, 0.75) 0%, transparent 72%);
         filter: blur(4px);
       }
 
@@ -1029,21 +1057,21 @@
         min-height: 1.4em;
         font-size: 0.84rem;
         font-weight: 500;
-        color: var(--maroon);
+        color: var(--maroon-700);
         text-align: center;
       }
 
-      /* Serving Panel */
       .serving-panel {
         margin-top: 2.5rem;
         background: var(--paper);
-        border: 1.5px solid var(--gold);
+        border: 1.5px solid var(--gold-500);
+        border-radius: 10px;
         padding: clamp(1.5rem, 3.5vw, 2.5rem);
         display: none;
         grid-template-columns: 200px minmax(0, 1fr);
         gap: 2rem;
         align-items: center;
-        position: relative;
+        box-shadow: var(--shadow-warm);
       }
 
       .serving-panel.is-open {
@@ -1063,8 +1091,8 @@
         margin-inline: auto;
         border-radius: 50%;
         padding: 8px;
-        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-        box-shadow: 0 14px 28px rgba(55, 10, 20, 0.25);
+        background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+        box-shadow: var(--shadow-warm);
       }
 
       .serving-photo img {
@@ -1076,42 +1104,48 @@
 
       .serving-chip {
         display: inline-block;
-        padding: 0.22rem 0.65rem;
-        background: var(--maroon);
-        color: var(--gold-soft);
+        padding: 0.22rem 0.7rem;
+        background: var(--maroon-700);
+        color: var(--gold-300);
         font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        border-radius: 2px;
+        border-radius: 999px;
       }
 
       .serving-info h3 {
         margin-top: 0.55rem;
         font-family: var(--font-display);
         font-size: clamp(1.65rem, 3vw, 2.2rem);
-        color: var(--maroon);
+        color: var(--maroon-700);
       }
 
       .serving-desc {
         margin-top: 0.5rem;
         font-size: 1rem;
-        color: var(--ink);
       }
 
       .serving-note {
-        margin-top: 0.5rem;
+        margin-top: 0.45rem;
         font-size: 0.9rem;
         color: var(--muted);
         font-style: italic;
       }
 
       .serving-related {
-        margin-top: 1.1rem;
+        margin-top: 1rem;
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
         align-items: center;
+      }
+
+      .serving-actions {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
       }
 
       @media (max-width: 720px) {
@@ -1123,125 +1157,222 @@
 
       .related-chip {
         min-height: 36px;
-        padding: 0.3rem 0.75rem;
+        padding: 0.3rem 0.85rem;
         font-size: 0.8rem;
         border: 1px solid rgba(91, 23, 37, 0.28);
-        border-radius: 2px;
-        background: var(--ivory);
-        color: var(--maroon);
-        transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+        border-radius: 999px;
+        background: var(--cream-50);
+        color: var(--maroon-700);
       }
 
       .related-chip:hover {
-        background: var(--maroon);
-        color: var(--ivory);
-      }
-
-      .serving-actions {
-        margin-top: 1.25rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
+        background: var(--maroon-700);
+        color: var(--cream-50);
       }
 
       .serving-credit {
-        margin-top: 1rem;
+        margin-top: 0.9rem;
         font-size: 0.78rem;
         color: var(--muted);
       }
 
       .serving-credit a {
         text-decoration: underline;
-        color: var(--maroon);
+        color: var(--maroon-700);
       }
 
       /* =====================================================================
-         4. On the Menu (Printed-menu style)
+         3. Menu Section: Real Image Cards
          ===================================================================== */
       .menu-section {
         background: var(--paper);
-        border-top: 1px solid rgba(201, 162, 75, 0.35);
+        border-top: 1px solid rgba(201, 153, 58, 0.35);
       }
 
       .menu-tabs {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
-        margin-bottom: 2rem;
+        justify-content: center;
+        gap: 0.6rem;
+        margin-bottom: 2.25rem;
       }
 
       .menu-tab {
         min-height: 44px;
-        padding: 0.5rem 1.05rem;
-        border: 1px solid rgba(91, 23, 37, 0.28);
-        border-radius: 2px;
+        padding: 0.52rem 1.2rem;
+        border: 1px solid rgba(91, 23, 37, 0.25);
+        border-radius: 999px;
         font-size: 0.84rem;
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background: var(--ivory);
-        color: var(--maroon);
-        transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        background: var(--cream-50);
+        color: var(--maroon-700);
+        transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.2s var(--ease);
       }
 
       .menu-tab.is-active,
       .menu-tab:hover {
-        background: var(--maroon);
-        color: var(--ivory);
-        border-color: var(--maroon);
+        background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+        color: var(--maroon-900);
+        border-color: var(--gold-500);
       }
 
-      .printed-menu {
-        background: var(--ivory);
-        border: 1px solid var(--gold);
-        padding: clamp(1.5rem, 3.5vw, 2.75rem);
-      }
-
-      .printed-list {
+      .menu-cards-grid {
         display: grid;
-        gap: 1.2rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.65rem;
       }
 
-      .printed-row {
+      @media (max-width: 960px) {
+        .menu-cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .menu-cards-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .menu-item-card {
+        position: relative;
+        background: var(--cream-50);
+        border: 1px solid rgba(201, 153, 58, 0.55);
+        border-radius: 12px;
+        overflow: hidden;
         display: flex;
-        align-items: baseline;
-        gap: 0.75rem;
-        flex-wrap: wrap;
+        flex-direction: column;
+        box-shadow: 0 12px 30px -18px rgba(91, 23, 37, 0.3);
+        transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
       }
 
-      .printed-name {
-        font-family: var(--font-display);
-        font-size: 1.22rem;
+      /* Ornamental corner details */
+      .menu-item-card::before,
+      .menu-item-card::after {
+        content: '';
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-color: var(--gold-500);
+        border-style: solid;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .menu-item-card::before {
+        top: 6px;
+        left: 6px;
+        border-width: 1.5px 0 0 1.5px;
+      }
+
+      .menu-item-card::after {
+        bottom: 6px;
+        right: 6px;
+        border-width: 0 1.5px 1.5px 0;
+      }
+
+      .menu-item-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--gold-500);
+        box-shadow: var(--shadow-warm), 0 0 0 1px var(--gold-500);
+      }
+
+      .menu-card-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: linear-gradient(90deg, #eadac0 25%, #f5ebd9 50%, #eadac0 75%);
+        background-size: 200% 100%;
+        animation: shimmerSkeleton 1.6s infinite;
+      }
+
+      .menu-card-media.is-loaded {
+        animation: none;
+        background: var(--maroon-900);
+      }
+
+      .menu-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .menu-item-card:hover .menu-card-media img {
+        transform: scale(1.08);
+      }
+
+      .card-cat-badge {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 3;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: var(--maroon-900);
+        border: 1px solid var(--gold-500);
+        color: var(--gold-300);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .menu-item-card:hover .card-cat-badge {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .card-price-pill {
+        position: absolute;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        z-index: 3;
+        padding: 0.22rem 0.7rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+        color: var(--maroon-900);
+        font-size: 0.7rem;
         font-weight: 700;
-        color: var(--maroon);
+        letter-spacing: 0.04em;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       }
 
-      .printed-dots {
-        flex: 1;
-        min-width: 24px;
-        border-bottom: 1.5px dotted rgba(91, 23, 37, 0.32);
+      .menu-card-body {
+        padding: 1.05rem 1.2rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
       }
 
-      .printed-desc {
-        font-size: 0.94rem;
+      .menu-card-body h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--maroon-700);
+      }
+
+      .menu-card-body p {
+        font-size: 0.92rem;
         color: var(--muted);
       }
 
       .menu-call-note {
-        margin-top: 1.75rem;
-        font-family: var(--font-serif);
+        margin-top: 2rem;
+        text-align: center;
+        font-family: var(--font-display);
         font-style: italic;
-        font-size: 1.18rem;
-        color: var(--maroon);
+        font-size: 1.15rem;
+        color: var(--maroon-700);
       }
 
       /* =====================================================================
-         5. Story
+         Story
          ===================================================================== */
-      .story-section {
-        background: var(--ivory);
-      }
-
       .story-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -1263,12 +1394,12 @@
       .story-quote {
         margin-top: 1.5rem;
         padding: 1.25rem 1.4rem;
-        border-left: 3px solid var(--gold);
+        border-left: 3px solid var(--gold-500);
         background: var(--paper);
-        font-family: var(--font-serif);
+        font-family: var(--font-display);
         font-style: italic;
-        font-size: 1.28rem;
-        color: var(--maroon);
+        font-size: 1.22rem;
+        color: var(--maroon-700);
       }
 
       .story-stats {
@@ -1279,7 +1410,9 @@
       .stat-card {
         padding: 1.75rem 1.5rem;
         background: var(--paper);
-        border: 1px solid rgba(201, 162, 75, 0.55);
+        border: 1px solid rgba(201, 153, 58, 0.55);
+        border-radius: 10px;
+        box-shadow: 0 10px 24px -16px rgba(91, 23, 37, 0.3);
       }
 
       .stat-num {
@@ -1287,7 +1420,7 @@
         font-weight: 900;
         font-size: clamp(2.4rem, 4vw, 3.2rem);
         line-height: 1;
-        color: var(--maroon);
+        color: var(--maroon-700);
       }
 
       .stat-label {
@@ -1297,7 +1430,7 @@
       }
 
       /* =====================================================================
-         6. Visit & Map
+         Visit & Map
          ===================================================================== */
       .visit-grid {
         display: grid;
@@ -1321,32 +1454,33 @@
         display: flex;
         gap: 0.9rem;
         align-items: flex-start;
-        color: var(--ivory);
+        color: var(--cream-50);
       }
 
       .visit-icon {
-        color: var(--gold);
+        color: var(--gold-500);
         flex-shrink: 0;
         margin-top: 0.25rem;
       }
 
       .visit-row h3 {
         font-family: var(--font-display);
-        font-size: 1.22rem;
-        color: var(--gold-soft);
+        font-size: 1.2rem;
+        color: var(--gold-300);
       }
 
       .visit-note {
         font-size: 0.88rem;
-        color: var(--gold-soft);
+        color: var(--gold-300);
         font-style: italic;
       }
 
       .map-frame {
         position: relative;
         padding: 10px;
-        background: rgba(91, 23, 37, 0.7);
-        border: 1.5px solid var(--gold);
+        background: rgba(91, 23, 37, 0.72);
+        border: 1.5px solid var(--gold-500);
+        border-radius: 10px;
       }
 
       .map-embed {
@@ -1354,6 +1488,7 @@
         aspect-ratio: 4 / 3;
         border: 0;
         display: block;
+        border-radius: 6px;
         filter: sepia(0.28) contrast(0.96);
       }
 
@@ -1364,13 +1499,13 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        color: var(--ivory);
+        color: var(--cream-50);
       }
 
       .map-label-card strong {
         font-family: var(--font-display);
         font-size: 1.05rem;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       .map-btns {
@@ -1386,15 +1521,26 @@
       }
 
       /* =====================================================================
-         7. Proper Footer
+         Footer
          ===================================================================== */
       .footer {
-        background: #24060D;
-        color: rgba(251, 244, 228, 0.84);
-        border-top: 4px solid var(--gold);
-        box-shadow: inset 0 4px 0 var(--maroon);
+        position: relative;
+        background: var(--maroon-900);
+        color: rgba(255, 248, 236, 0.85);
         padding-top: 3.5rem;
         padding-bottom: 2.25rem;
+      }
+
+      .footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--maroon-700), var(--gold-300), var(--saffron), var(--gold-300), var(--maroon-700));
+        background-size: 200% 100%;
+        animation: footerGoldFlow 6s linear infinite;
       }
 
       .footer-grid {
@@ -1402,7 +1548,7 @@
         grid-template-columns: 1.3fr 0.8fr 1fr 1.1fr;
         gap: 2rem;
         padding-bottom: 2.25rem;
-        border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+        border-bottom: 1px solid rgba(201, 153, 58, 0.24);
       }
 
       @media (max-width: 900px) {
@@ -1422,7 +1568,7 @@
         font-size: 1.55rem;
         font-weight: 900;
         letter-spacing: 0.14em;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       .footer-tag {
@@ -1431,13 +1577,13 @@
         font-size: 0.76rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--gold);
+        color: var(--gold-500);
       }
 
       .footer h3 {
         font-family: var(--font-display);
         font-size: 1.15rem;
-        color: var(--gold-soft);
+        color: var(--gold-300);
         margin-bottom: 0.75rem;
       }
 
@@ -1449,19 +1595,19 @@
       }
 
       .footer-links a:hover {
-        color: var(--gold-soft);
+        color: var(--gold-300);
         text-decoration: underline;
       }
 
       .footer-credits {
         padding-block: 1.15rem;
-        border-bottom: 1px solid rgba(201, 162, 75, 0.18);
+        border-bottom: 1px solid rgba(201, 153, 58, 0.18);
       }
 
       .footer-credits summary {
         cursor: pointer;
         font-size: 0.86rem;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       .footer-credits ul {
@@ -1473,7 +1619,7 @@
 
       .footer-credits a {
         text-decoration: underline;
-        color: var(--gold-soft);
+        color: var(--gold-300);
       }
 
       .footer-bottom {
@@ -1484,26 +1630,27 @@
         justify-content: space-between;
         gap: 0.9rem;
         font-size: 0.84rem;
-        color: rgba(251, 244, 228, 0.68);
+        color: rgba(255, 248, 236, 0.7);
       }
 
       .back-to-top {
         min-height: 44px;
-        padding: 0.4rem 0.95rem;
-        border: 1px solid rgba(201, 162, 75, 0.45);
-        color: var(--gold-soft);
+        padding: 0.45rem 1.05rem;
+        border-radius: 999px;
+        border: 1px solid rgba(201, 153, 58, 0.5);
+        color: var(--gold-300);
         font-size: 0.78rem;
         letter-spacing: 0.1em;
         text-transform: uppercase;
       }
 
       .back-to-top:hover {
-        background: var(--gold);
-        color: var(--maroon-deep);
+        background: var(--gold-500);
+        color: var(--maroon-900);
       }
 
       /* =====================================================================
-         Motion (only when user does not prefer reduced motion)
+         Animations (only when prefers-reduced-motion: no-preference)
          ===================================================================== */
       @media (prefers-reduced-motion: no-preference) {
         .reveal {
@@ -1517,8 +1664,25 @@
           transform: translateY(0);
         }
 
-        .hero-mandala svg {
-          animation: slowSpin 120s linear infinite;
+        .hero-word {
+          transform: translateY(115%);
+          transition: transform 0.7s var(--ease);
+        }
+
+        .hero.is-ready .hero-word {
+          transform: translateY(0%);
+        }
+
+        .hero-arch-inner img {
+          animation: kenBurns 18s ease-in-out infinite alternate;
+        }
+
+        .fs-1 { animation: floatDrift 6.5s ease-in-out infinite; }
+        .fs-2 { animation: floatDrift 7.8s ease-in-out 0.8s infinite; }
+        .fs-3 { animation: floatDrift 8.6s ease-in-out 1.4s infinite; }
+
+        .dust-dot {
+          animation: dustRise var(--dur, 10s) linear var(--delay, 0s) infinite;
         }
 
         .diya-flame {
@@ -1530,30 +1694,34 @@
           animation: marqueeScroll 32s linear infinite;
         }
 
-        .marquee:hover .marquee-track {
+        .hero-marquee:hover .marquee-track {
           animation-play-state: paused;
         }
 
-        .petal {
-          animation: petalFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+        .card-stagger {
+          animation: cardFadeIn 0.45s var(--ease) both;
         }
 
-        .word-inner {
-          transform: translateY(115%);
-          transition: transform 0.65s var(--ease);
+        @keyframes kenBurns {
+          from { transform: scale(1); }
+          to { transform: scale(1.08); }
         }
 
-        .hero.is-ready .word-inner {
-          transform: translateY(0%);
+        @keyframes floatDrift {
+          0%, 100% { transform: translateY(-10px); }
+          50% { transform: translateY(12px); }
         }
 
-        .row-slide {
-          animation: rowSlideIn 0.35s var(--ease) both;
+        @keyframes dustRise {
+          0% { transform: translateY(0) scale(0.8); opacity: 0; }
+          15% { opacity: 0.42; }
+          85% { opacity: 0.35; }
+          100% { transform: translateY(-100vh) scale(1.1); opacity: 0; }
         }
 
-        @keyframes slowSpin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+        @keyframes btnShimmer {
+          0%, 60% { transform: translateX(-120%); }
+          100% { transform: translateX(120%); }
         }
 
         @keyframes flameFlicker {
@@ -1564,13 +1732,6 @@
         @keyframes marqueeScroll {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
-        }
-
-        @keyframes petalFall {
-          0% { transform: translate3d(0, -40px, 0) rotate(0deg); opacity: 0; }
-          15% { opacity: 0.55; }
-          50% { transform: translate3d(26px, 50vh, 0) rotate(180deg); }
-          100% { transform: translate3d(-18px, 105vh, 0) rotate(360deg); opacity: 0; }
         }
 
         @keyframes rippleOut {
@@ -1584,9 +1745,19 @@
           100% { transform: translateY(-22px) scale(1.25); opacity: 0; }
         }
 
-        @keyframes rowSlideIn {
-          from { opacity: 0; transform: translateX(-12px); }
-          to { opacity: 1; transform: translateX(0); }
+        @keyframes shimmerSkeleton {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
+        @keyframes cardFadeIn {
+          from { opacity: 0; transform: translateY(14px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes footerGoldFlow {
+          from { background-position: 0% 0; }
+          to { background-position: 200% 0; }
         }
       }
 
@@ -1597,9 +1768,8 @@
         html {
           scroll-behavior: auto;
         }
-        .plate-food,
-        .plate-label {
-          transition: none;
+        .ornament-line {
+          stroke-dashoffset: 0;
         }
       }
     </style>
@@ -1608,10 +1778,10 @@
     <!-- Diya Preloader -->
     <div id="preloader" class="preloader" aria-hidden="true">
       <svg class="diya-wrap" viewBox="0 0 80 80" fill="none">
-        <path class="diya-flame" d="M40 12 C46 24, 50 30, 40 40 C30 30, 34 24, 40 12 Z" fill="#E58A1F" />
-        <path class="diya-flame" d="M40 19 C43 26, 45 30, 40 36 C35 30, 37 26, 40 19 Z" fill="#FBF4E4" />
-        <path d="M16 44 C18 60, 62 60, 64 44 C52 49, 28 49, 16 44 Z" fill="#C9A24B" stroke="#E7CF93" stroke-width="1.5" />
-        <ellipse cx="40" cy="44" rx="24" ry="4" fill="#370A14" stroke="#C9A24B" stroke-width="1.2" />
+        <path class="diya-flame" d="M40 12 C46 24, 50 30, 40 40 C30 30, 34 24, 40 12 Z" fill="#E8892B" />
+        <path class="diya-flame" d="M40 19 C43 26, 45 30, 40 36 C35 30, 37 26, 40 19 Z" fill="#FFF8EC" />
+        <path d="M16 44 C18 60, 62 60, 64 44 C52 49, 28 49, 16 44 Z" fill="#C9993A" stroke="#E8C77A" stroke-width="1.5" />
+        <ellipse cx="40" cy="44" rx="24" ry="4" fill="#3A0C16" stroke="#C9993A" stroke-width="1.2" />
       </svg>
       <div class="preloader-title">Bhagathram Sweets</div>
     </div>
@@ -1663,10 +1833,10 @@
         </button>
       </div>
       <nav class="mobile-menu-nav" aria-label="Mobile">
-        <a href="#plates" class="mobile-link">Choose Your Plate</a>
-        <a href="#menu" class="mobile-link">On the Menu</a>
-        <a href="#story" class="mobile-link">Our Story</a>
-        <a href="#visit" class="mobile-link">Visit Us</a>
+        <a href="#plates" class="mobile-link">Plates</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#story" class="mobile-link">Story</a>
+        <a href="#visit" class="mobile-link">Visit</a>
       </nav>
       <div class="mobile-menu-foot">
         <a href="tel:+919980116903" class="btn btn-gold">Call +91 99801 16903</a>
@@ -1675,136 +1845,121 @@
     </div>
 
     <main id="top">
-      <!-- 1. Interactive Hero -->
+      <!-- 1. NEW Alternative Hero (Split Desktop / Stacked Mobile) -->
       <section id="hero" class="hero">
-        <div id="hero-bg" class="hero-bg">
-          <img
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG?width=1200"
-            alt="Golden motichoor laddus"
-            width="1200"
-            height="850"
-            loading="eager"
-            onerror="handleImgError(this, 'Motichoor Ladoo')"
-          />
-        </div>
-        <div class="hero-overlay" aria-hidden="true"></div>
-        <div id="hero-spotlight" class="hero-spotlight" aria-hidden="true"></div>
+        <div id="hero-gold-dust" class="hero-gold-dust" aria-hidden="true"></div>
 
-        <div class="hero-mandala" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
-            <circle cx="100" cy="100" r="90" stroke-dasharray="3 4" />
-            <circle cx="100" cy="100" r="68" />
-            <circle cx="100" cy="100" r="42" stroke-dasharray="2 3" />
-            <path d="M100 10 L112 88 L190 100 L112 112 L100 190 L88 112 L10 100 L88 88 Z" />
-          </svg>
-        </div>
-
-        <div id="petals-layer" class="hero-petals" aria-hidden="true"></div>
-
-        <div id="hero-center" class="hero-center">
-          <span class="eyebrow">Since 1948 &middot; Commercial Street, Bengaluru</span>
-          <h1 class="hero-title" id="hero-title">
-            <span class="word-mask"><span class="word-inner">Bengaluru&rsquo;s</span></span>
-            <span class="word-mask"><span class="word-inner"><em>sweetest</em></span></span>
-            <span class="word-mask"><span class="word-inner">tradition</span></span>
-          </h1>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z" />
-            </svg>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Since 1948 &middot; Shivaji Nagar, Bengaluru</span>
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-word-mask"><span class="hero-word" style="transition-delay: 60ms">Bhagathram</span></span>
+              <span class="hero-word-mask"><span class="hero-word hero-gold-word" style="transition-delay: 140ms">Sweets,</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="transition-delay: 220ms">Chaats</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="transition-delay: 300ms">&amp;</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="transition-delay: 380ms">Fast</span></span>
+              <span class="hero-word-mask"><span class="hero-word" style="transition-delay: 460ms">Foods</span></span>
+            </h1>
+            <p class="hero-script-tag">A Commercial Street landmark since 1948</p>
+            <p class="hero-sub">
+              Click a floating sweet, serve yourself on a brass plate below, or browse our menu of traditional mithai, chaats and snacks.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-gold btn-shimmer">View Menu</a>
+              <a href="#plates" class="btn btn-outline-gold">Serve a Sweet</a>
+              <a href="#visit" class="btn btn-outline-gold">Visit Us</a>
+            </div>
+            <div class="trust-strip" aria-label="Highlights">
+              <span class="trust-item">&#10022; Pure Ghee</span>
+              <span class="trust-item">&#10022; Freshly Made Daily</span>
+              <span class="trust-item">&#10022; Traditional Recipes</span>
+            </div>
           </div>
-          <p class="hero-sub">
-            Click a floating sweet or tap a brass plate below to be served.
-          </p>
-          <div class="hero-actions">
-            <a href="#plates" class="btn btn-gold">Serve me a sweet</a>
-            <a href="#visit" class="btn btn-outline-gold">Find us</a>
+
+          <div class="hero-visual" id="hero-visual">
+            <div class="hero-arch">
+              <div class="hero-arch-inner">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Motichoor_ladoo.JPG?width=1600"
+                  alt="Golden motichoor laddus at Bhagathram Sweets"
+                  width="1200"
+                  height="1500"
+                  fetchpriority="high"
+                  loading="eager"
+                  onerror="handleImgError(this, 'Motichoor Ladoo')"
+                />
+                <div class="hero-arch-vignette" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- 3 Floating Circular Sweet Images -->
+            <button type="button" class="float-sweet fs-1" data-serve="jalebi" data-depth="8" aria-label="Serve Jalebi">
+              <div class="float-sweet-inner">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg?width=400" alt="Jalebi" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Jalebi')" />
+              </div>
+              <span class="float-sweet-tip">Serve Jalebi</span>
+            </button>
+
+            <button type="button" class="float-sweet fs-2" data-serve="gulab" data-depth="-9" aria-label="Serve Gulab Jamoon">
+              <div class="float-sweet-inner">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Two_Gulab_Jamun_in_a_plate_01.jpg?width=400" alt="Gulab Jamoon" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Gulab Jamoon')" />
+              </div>
+              <span class="float-sweet-tip">Serve Gulab Jamoon</span>
+            </button>
+
+            <button type="button" class="float-sweet fs-3" data-serve="rasmalai" data-depth="10" aria-label="Serve Rasmalai">
+              <div class="float-sweet-inner">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rasa_malai.jpg?width=400" alt="Rasmalai" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Rasmalai')" />
+              </div>
+              <span class="float-sweet-tip">Serve Rasmalai</span>
+            </button>
           </div>
         </div>
 
-        <!-- 5 Floating Sweet Orbs -->
-        <div class="hero-orbs">
-          <button type="button" class="sweet-orb orb-1" data-serve="jalebi" data-depth="18" aria-label="Serve Jalebi">
-            <div class="sweet-orb-inner">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg?width=400" alt="Jalebi" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Jalebi')" />
-            </div>
-            <span class="sweet-orb-tip">Serve Jalebi</span>
-          </button>
-
-          <button type="button" class="sweet-orb orb-2" data-serve="gulab" data-depth="26" aria-label="Serve Gulab Jamoon">
-            <div class="sweet-orb-inner">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Two_Gulab_Jamun_in_a_plate_01.jpg?width=400" alt="Gulab Jamun" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Gulab Jamoon')" />
-            </div>
-            <span class="sweet-orb-tip">Serve Gulab Jamoon</span>
-          </button>
-
-          <button type="button" class="sweet-orb orb-3" data-serve="samosa" data-depth="22" aria-label="Serve Mini Samosa">
-            <div class="sweet-orb-inner">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Samosa_and_Tamoto_Chilli_Ketchup_%E2%80%93_Kolkata.jpg?width=400" alt="Mini Samosa" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Mini Samosa')" />
-            </div>
-            <span class="sweet-orb-tip">Serve Mini Samosa</span>
-          </button>
-
-          <button type="button" class="sweet-orb orb-4" data-serve="rasmalai" data-depth="28" aria-label="Serve Rasmalai">
-            <div class="sweet-orb-inner">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rasa_malai.jpg?width=400" alt="Rasmalai" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Rasmalai')" />
-            </div>
-            <span class="sweet-orb-tip">Serve Rasmalai</span>
-          </button>
-
-          <button type="button" class="sweet-orb orb-5" data-serve="panipuri" data-depth="20" aria-label="Serve Pani Puri">
-            <div class="sweet-orb-inner">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gol_Guppas-Noida-UP-SP001.jpg?width=400" alt="Pani Puri" width="400" height="400" loading="eager" onerror="handleImgError(this, 'Pani Puri')" />
-            </div>
-            <span class="sweet-orb-tip">Serve Pani Puri</span>
-          </button>
-        </div>
-
-        <a href="#plates" class="scroll-cue" aria-label="Scroll to brass plates">
+        <a href="#plates" class="scroll-cue" aria-label="Scroll down">
           <span>Scroll</span>
           <span>&darr;</span>
         </a>
-      </section>
 
-      <!-- 2. Rolling Menu (Gold Marquee Strip) -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-item">Gulab Jamun</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Kesar Peda</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Basundi</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Bombay Halwa</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Dry Fruit Sandwich</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Gulkand Sandwich</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Champakali</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Cham Cham</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Pani Puri</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Samosa</span><span class="marquee-diamond">&diams;</span>
-          </div>
-          <div class="marquee-group">
-            <span class="marquee-item">Gulab Jamun</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Kesar Peda</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Basundi</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Bombay Halwa</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Dry Fruit Sandwich</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Gulkand Sandwich</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Champakali</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Cham Cham</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Pani Puri</span><span class="marquee-diamond">&diams;</span>
-            <span class="marquee-item">Samosa</span><span class="marquee-diamond">&diams;</span>
+        <!-- Marquee Strip at Bottom of Hero -->
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">Motichoor Ladoo</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Kaju Katli</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Jalebi</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Mysore Pak</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Pani Puri</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Samosa</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Pav Bhaji</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Gulab Jamoon</span><span class="marquee-diamond">&#10022;</span>
+            </div>
+            <div class="marquee-group">
+              <span class="marquee-item">Motichoor Ladoo</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Kaju Katli</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Jalebi</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Mysore Pak</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Pani Puri</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Samosa</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Pav Bhaji</span><span class="marquee-diamond">&#10022;</span>
+              <span class="marquee-item">Gulab Jamoon</span><span class="marquee-diamond">&#10022;</span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 3. Choose Your Plate -->
-      <section id="plates" class="section plates-section">
+      <!-- 2. Choose Your Plate -->
+      <section id="plates" class="section mandala-bg-light">
         <div class="container">
           <div class="section-heading reveal">
             <span class="eyebrow">Choose Your Plate</span>
             <h2>Tap a Brass Plate to Be Served</h2>
-            <p>
-              Select any empty dish below to serve the sweet onto the plate and read about it. Tap again to lift it off.
-            </p>
+            <svg class="ornament-divider" viewBox="0 0 180 22" fill="none" aria-hidden="true">
+              <line class="ornament-line" x1="10" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="1.2" />
+              <path d="M90 3 L98 11 L90 19 L82 11 Z" fill="currentColor" />
+              <line class="ornament-line" x1="104" y1="11" x2="170" y2="11" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <p>Select any empty dish below to serve the sweet onto the plate and read about it. Tap again to lift it off.</p>
           </div>
 
           <div class="plates-toolbar">
@@ -1832,19 +1987,24 @@
         </div>
       </section>
 
-      <!-- 4. On the Menu -->
+      <!-- 3. On the Menu (Real Image Cards) -->
       <section id="menu" class="section menu-section">
         <div class="container">
           <div class="section-heading reveal">
             <span class="eyebrow">On the Menu</span>
             <h2>From Our Kitchen &amp; Counter</h2>
+            <svg class="ornament-divider" viewBox="0 0 180 22" fill="none" aria-hidden="true">
+              <line class="ornament-line" x1="10" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="1.2" />
+              <path d="M90 3 L98 11 L90 19 L82 11 Z" fill="currentColor" />
+              <line class="ornament-line" x1="104" y1="11" x2="170" y2="11" stroke="currentColor" stroke-width="1.2" />
+            </svg>
             <p>Browse our categories below. Ask at the counter for today&rsquo;s availability and pricing.</p>
           </div>
 
           <div id="menu-tabs" class="menu-tabs" role="tablist" aria-label="Menu categories"></div>
 
-          <div class="printed-menu" id="menu-tabpanel" role="tabpanel">
-            <ul id="printed-list" class="printed-list"></ul>
+          <div id="menu-tabpanel" role="tabpanel">
+            <div id="menu-cards-grid" class="menu-cards-grid"></div>
           </div>
 
           <p class="menu-call-note">
@@ -1853,44 +2013,57 @@
         </div>
       </section>
 
-      <!-- 5. Story -->
-      <section id="story" class="section story-section">
-        <div class="container story-grid">
-          <div class="story-copy reveal">
-            <div class="section-heading">
-              <span class="eyebrow">Our Story</span>
-              <h2>A Commercial Street landmark since 1948</h2>
-            </div>
-            <p>
-              Founded in 1948, Bhagathram Sweets, Chaats &amp; Fast Food (sometimes spelled &ldquo;Bhagatram&rdquo; in press) has been part of Commercial Street&rsquo;s daily life for decades.
-            </p>
-            <p>
-              The family still runs the shop today, serving traditional sweets, evening chaats and snacks with unhurried warmth.
-            </p>
-            <blockquote class="story-quote">
-              &ldquo;The founder used to stand outside handing out free jamuns to passers-by.&rdquo;
-            </blockquote>
+      <!-- 4. Story -->
+      <section id="story" class="section mandala-bg-light">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Our Story</span>
+            <h2>A Commercial Street landmark since 1948</h2>
+            <svg class="ornament-divider" viewBox="0 0 180 22" fill="none" aria-hidden="true">
+              <line class="ornament-line" x1="10" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="1.2" />
+              <path d="M90 3 L98 11 L90 19 L82 11 Z" fill="currentColor" />
+              <line class="ornament-line" x1="104" y1="11" x2="170" y2="11" stroke="currentColor" stroke-width="1.2" />
+            </svg>
           </div>
 
-          <div class="story-stats">
-            <div class="stat-card reveal">
-              <div class="stat-num" data-count="1948">1948</div>
-              <div class="stat-label">Founded on Commercial Street</div>
+          <div class="story-grid">
+            <div class="story-copy reveal">
+              <p>
+                Founded in 1948, Bhagathram Sweets, Chaats &amp; Fast Foods (sometimes spelled &ldquo;Bhagatram&rdquo; in press) has been part of Commercial Street&rsquo;s daily life for decades.
+              </p>
+              <p>
+                The family still runs the shop today, serving traditional sweets, evening chaats and snacks with unhurried warmth.
+              </p>
+              <blockquote class="story-quote">
+                &ldquo;The founder used to stand outside handing out free jamuns to passers-by.&rdquo;
+              </blockquote>
             </div>
-            <div class="stat-card reveal">
-              <div class="stat-num" id="years-counter" data-count="78">78</div>
-              <div class="stat-label">Years of sweetness in Bengaluru</div>
+
+            <div class="story-stats">
+              <div class="stat-card reveal">
+                <div class="stat-num" data-count="1948">1948</div>
+                <div class="stat-label">Founded on Commercial Street</div>
+              </div>
+              <div class="stat-card reveal">
+                <div class="stat-num" id="years-counter" data-count="78">78</div>
+                <div class="stat-label">Years of sweetness in Bengaluru</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. Visit and Map -->
-      <section id="visit" class="section section-dark jaali-bg">
+      <!-- 5. Visit and Map -->
+      <section id="visit" class="section section-dark mandala-bg-dark">
         <div class="container">
           <div class="section-heading reveal">
             <span class="eyebrow">Visit Us</span>
             <h2>Find Us on Commercial Street</h2>
+            <svg class="ornament-divider" viewBox="0 0 180 22" fill="none" aria-hidden="true">
+              <line class="ornament-line" x1="10" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="1.2" />
+              <path d="M90 3 L98 11 L90 19 L82 11 Z" fill="currentColor" />
+              <line class="ornament-line" x1="104" y1="11" x2="170" y2="11" stroke="currentColor" stroke-width="1.2" />
+            </svg>
           </div>
 
           <div class="visit-grid">
@@ -1977,14 +2150,14 @@
       </section>
     </main>
 
-    <!-- 7. Proper Footer -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
           <div>
             <div class="footer-wordmark">BHAGATHRAM</div>
             <p style="margin-top: 0.65rem; font-size: 0.92rem;">
-              Traditional Indian sweets, chaats and fast food in Shivaji Nagar, Bengaluru.
+              Traditional Indian sweets, chaats and fast foods in Shivaji Nagar, Bengaluru.
             </p>
             <span class="footer-tag">A landmark since 1948</span>
           </div>
@@ -2022,7 +2195,7 @@
                 <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer">Order on Swiggy</a>
               </li>
               <li>Also on Zomato</li>
-              <li style="font-size: 0.8rem; color: var(--gold-soft); font-style: italic;">
+              <li style="font-size: 0.8rem; color: var(--gold-300); font-style: italic;">
                 Hours vary across listings. Please call to confirm.
               </li>
             </ul>
@@ -2035,7 +2208,7 @@
         </details>
 
         <div class="footer-bottom">
-          <span>&copy; <span id="copyright-year">2026</span> Bhagathram Sweets, Chaats &amp; Fast Food. Made with love in Bengaluru.</span>
+          <span>&copy; <span id="copyright-year">2026</span> Bhagathram Sweets, Chaats &amp; Fast Foods. Made with love in Bengaluru.</span>
           <a href="#top" class="back-to-top">Back to top &uarr;</a>
         </div>
       </div>
@@ -2043,46 +2216,23 @@
 
     <script>
       const IMG = {
-        gulab: {
-          file: 'Two_Gulab_Jamun_in_a_plate_01.jpg',
-          credit: 'Two Gulab Jamun in a plate — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Two_Gulab_Jamun_in_a_plate_01.jpg',
-        },
-        laddu: {
-          file: 'Motichoor_ladoo.JPG',
-          credit: 'Motichoor ladoo by Planetvyom — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Motichoor_ladoo.JPG',
-        },
-        jalebi: {
-          file: 'Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg',
-          credit: 'Jalebi, Kolkata by Tapas Kumar Halder — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg',
-        },
-        mysore: {
-          file: 'Ghee_Mysore_Pak.jpg',
-          credit: 'Ghee Mysore Pak — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Ghee_Mysore_Pak.jpg',
-        },
-        rasmalai: {
-          file: 'Rasa_malai.jpg',
-          credit: 'Rasa malai by Subhransuphotography — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Rasa_malai.jpg',
-        },
-        panipuri: {
-          file: 'Gol_Guppas-Noida-UP-SP001.jpg',
-          credit: 'Gol Guppas, Noida by Sutapa Pal — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Gol_Guppas-Noida-UP-SP001.jpg',
-        },
-        samosa: {
-          file: 'Samosa_and_Tamoto_Chilli_Ketchup_%E2%80%93_Kolkata.jpg',
-          credit: 'Samosa, Kolkata by Tapas Kumar Halder — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Samosa_and_Tamoto_Chilli_Ketchup_%E2%80%93_Kolkata.jpg',
-        },
-        pavbhaji: {
-          file: 'Pav_bhaji.jpg',
-          credit: 'Pav bhaji by Dforest — Wikimedia Commons (CC BY-SA 4.0)',
-          page: 'https://commons.wikimedia.org/wiki/File:Pav_bhaji.jpg',
-        },
+        gulab: { file: 'Two_Gulab_Jamun_in_a_plate_01.jpg', credit: 'Two Gulab Jamun in a plate — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Two_Gulab_Jamun_in_a_plate_01.jpg' },
+        laddu: { file: 'Motichoor_ladoo.JPG', credit: 'Motichoor ladoo by Planetvyom — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Motichoor_ladoo.JPG' },
+        jalebi: { file: 'Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg', credit: 'Jalebi, Kolkata by Tapas Kumar Halder — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Jalebi-_Kolkata_-_West_Bengal_-_DSC_0011.jpg' },
+        mysore: { file: 'Ghee_Mysore_Pak.jpg', credit: 'Ghee Mysore Pak — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Ghee_Mysore_Pak.jpg' },
+        soanpapdi: { file: 'Soan_papdi.JPG', credit: 'Soan papdi — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Soan_papdi.JPG' },
+        kalakand: { file: 'Kalakand.jpg', credit: 'Kalakand — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Kalakand.jpg' },
+        kajukatli: { file: 'Kaju_katli_sweet.jpg', credit: 'Kaju katli — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Kaju_katli_sweet.jpg' },
+        rasmalai: { file: 'Rasa_malai.jpg', credit: 'Rasa malai by Subhransuphotography — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Rasa_malai.jpg' },
+        samosa: { file: 'Samosa_and_Tamoto_Chilli_Ketchup_%E2%80%93_Kolkata.jpg', credit: 'Samosa, Kolkata by Tapas Kumar Halder — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Samosa_and_Tamoto_Chilli_Ketchup_%E2%80%93_Kolkata.jpg' },
+        kachori: { file: 'Aloo_Pyaaz_Kachori.jpg', credit: 'Aloo Pyaaz Kachori — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Aloo_Pyaaz_Kachori.jpg' },
+        vadapav: { file: 'Vada_pav_01.jpg', credit: 'Vada pav — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Vada_pav_01.jpg' },
+        panipuri: { file: 'Gol_Guppas-Noida-UP-SP001.jpg', credit: 'Gol Guppas, Noida by Sutapa Pal — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Gol_Guppas-Noida-UP-SP001.jpg' },
+        dahipuri: { file: 'Dahi_puri.jpg', credit: 'Dahi puri — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Dahi_puri.jpg' },
+        papdichaat: { file: 'Papdi-chaat.jpg', credit: 'Papdi chaat by Sonia Goyal — Wikimedia Commons (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Papdi-chaat.jpg' },
+        pavbhaji: { file: 'Pav_bhaji.jpg', credit: 'Pav bhaji by Dforest — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Pav_bhaji.jpg' },
+        cholebhature: { file: 'CHOLE_BHATURE.JPG', credit: 'Chole Bhature — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:CHOLE_BHATURE.JPG' },
+        lassi: { file: 'Banaras-ki-Lassi.jpg', credit: 'Banaras ki Lassi — Wikimedia Commons (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Banaras-ki-Lassi.jpg' },
       };
 
       const commonsUrl = (file, width = 800) =>
@@ -2091,11 +2241,12 @@
       function handleImgError(img, label) {
         const parent = img.parentElement;
         if (!parent) return;
+        parent.classList.add('is-loaded');
         const tile = document.createElement('div');
         tile.className = 'img-fallback';
         tile.setAttribute('role', 'img');
         tile.setAttribute('aria-label', label);
-        tile.textContent = label;
+        tile.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z"/></svg><span>${label}</span>`;
         parent.replaceChild(tile, img);
       }
 
@@ -2115,57 +2266,57 @@
           id: 'sweets',
           label: 'Sweets & Bengali',
           items: [
-            { name: 'Gulab Jamoon', desc: 'A classic Indian milk sweet in syrup.' },
-            { name: 'Jalebi', desc: 'Crisp spirals soaked in sweet syrup.' },
-            { name: 'Chandrakala', desc: 'A traditional festive sweet.' },
-            { name: 'Ghee Laddu', desc: 'Round laddus, a mithai staple.' },
-            { name: 'Ghee Mysore Pak', desc: 'A South Indian sweet associated with Karnataka.' },
-            { name: 'Soan Papdi', desc: 'Light, flaky sweet strands.' },
-            { name: 'Kalakand', desc: 'A milk-based sweet.' },
-            { name: 'Kaju Katli', desc: 'The familiar diamond-shaped cashew sweet.' },
-            { name: 'Rasmalai', desc: 'A Bengali-style milk dessert.' },
+            { name: 'Gulab Jamoon', desc: 'A classic Indian milk sweet in syrup.', img: IMG.gulab },
+            { name: 'Jalebi', desc: 'Crisp spirals soaked in sweet syrup.', img: IMG.jalebi },
+            { name: 'Chandrakala', desc: 'A traditional festive sweet.', img: null },
+            { name: 'Ghee Laddu', desc: 'Round laddus, a mithai staple.', img: IMG.laddu },
+            { name: 'Ghee Mysore Pak', desc: 'A South Indian sweet associated with Karnataka.', img: IMG.mysore },
+            { name: 'Soan Papdi', desc: 'Light, flaky sweet strands.', img: IMG.soanpapdi },
+            { name: 'Kalakand', desc: 'A milk-based sweet.', img: IMG.kalakand },
+            { name: 'Kaju Katli', desc: 'The familiar diamond-shaped cashew sweet.', img: IMG.kajukatli },
+            { name: 'Rasmalai', desc: 'A Bengali-style milk dessert.', img: IMG.rasmalai },
           ],
         },
         {
           id: 'snacks',
           label: 'Snacks',
           items: [
-            { name: 'Mini Samosa', desc: 'A crisp, savoury fried favourite.' },
-            { name: 'Kachori', desc: 'A flaky, savoury fried snack.' },
-            { name: 'Vada Pav', desc: 'A popular street-food snack in a pav.' },
+            { name: 'Mini Samosa', desc: 'A crisp, savoury fried favourite.', img: IMG.samosa },
+            { name: 'Kachori', desc: 'A flaky, savoury fried snack.', img: IMG.kachori },
+            { name: 'Vada Pav', desc: 'A popular street-food snack in a pav.', img: IMG.vadapav },
           ],
         },
         {
           id: 'chaats',
           label: 'Chaats',
           items: [
-            { name: 'Pani Puri', desc: 'Crisp shells served with tangy water.' },
-            { name: 'Masala Puri', desc: 'A chaat-style plate of puri.' },
-            { name: 'Dahi Puri', desc: 'Puri topped with curd and chutneys.' },
-            { name: 'Papdi Chaat', desc: 'Crisp papdi with classic chaat toppings.' },
+            { name: 'Pani Puri', desc: 'Crisp shells served with tangy water.', img: IMG.panipuri },
+            { name: 'Masala Puri', desc: 'A chaat-style plate of puri.', img: null },
+            { name: 'Dahi Puri', desc: 'Puri topped with curd and chutneys.', img: IMG.dahipuri },
+            { name: 'Papdi Chaat', desc: 'Crisp papdi with classic chaat toppings.', img: IMG.papdichaat },
           ],
         },
         {
           id: 'bhature',
           label: 'Bhature Pav & Kulcha',
           items: [
-            { name: 'Pav Bhaji', desc: 'Spiced vegetable mash served with pav.' },
-            { name: 'Chole Kulcha', desc: 'Chole served with kulcha.' },
-            { name: 'Channa Bhatura', desc: 'Chana served with fluffy bhatura.' },
+            { name: 'Pav Bhaji', desc: 'Spiced vegetable mash served with pav.', img: IMG.pavbhaji },
+            { name: 'Chole Kulcha', desc: 'Chole served with kulcha.', img: null },
+            { name: 'Channa Bhatura', desc: 'Chana served with fluffy bhatura.', img: IMG.cholebhature },
           ],
         },
         {
           id: 'namkeens',
           label: 'Namkeens',
           items: [
-            { name: 'Regular Mixture', desc: 'A crunchy savoury snack mix.' },
+            { name: 'Regular Mixture', desc: 'A crunchy savoury snack mix.', img: null },
           ],
         },
         {
           id: 'beverages',
           label: 'Beverages',
           items: [
-            { name: 'Lassi', desc: 'A chilled yogurt-based drink.' },
+            { name: 'Lassi', desc: 'A chilled yogurt-based drink.', img: IMG.lassi },
           ],
         },
       ];
@@ -2184,7 +2335,7 @@
           yearsEl.textContent = String(yearsSince);
         }
 
-        // Preloader & Hero word reveal
+        // Preloader & Hero reveal
         const preloader = document.getElementById('preloader');
         const heroEl = document.getElementById('hero');
         const finishPreloader = () => {
@@ -2194,7 +2345,7 @@
         if (reducedMotion) {
           finishPreloader();
         } else {
-          window.addEventListener('load', () => window.setTimeout(finishPreloader, 1300));
+          window.addEventListener('load', () => window.setTimeout(finishPreloader, 1100));
         }
 
         // Sticky Navbar
@@ -2221,87 +2372,42 @@
           if (e.key === 'Escape' && mobileMenu?.classList.contains('is-open')) toggleMenu(false);
         });
 
-        // Falling Marigold Petals
-        const petalsLayer = document.getElementById('petals-layer');
-        if (petalsLayer && !reducedMotion) {
-          for (let i = 0; i < 12; i++) {
-            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            svg.setAttribute('viewBox', '0 0 20 20');
-            svg.classList.add('petal');
-            svg.style.left = `${(i * 8.1 + 4) % 95}%`;
-            svg.style.setProperty('--dur', `${10 + (i % 4) * 2.5}s`);
-            svg.style.setProperty('--delay', `${-(i * 1.4)}s`);
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.setAttribute('d', 'M10 1 C15 5, 17 12, 10 19 C3 12, 5 5, 10 1 Z');
-            path.setAttribute('fill', i % 2 === 0 ? '#E58A1F' : '#C9A24B');
-            svg.appendChild(path);
-            petalsLayer.appendChild(svg);
+        // 24 Gold Dust Particles
+        const dustLayer = document.getElementById('hero-gold-dust');
+        if (dustLayer && !reducedMotion) {
+          for (let i = 0; i < 24; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dust-dot';
+            const size = 2 + (i % 3);
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${(i * 4.2 + 2) % 97}%`;
+            dot.style.setProperty('--dur', `${8 + (i % 5) * 2.2}s`);
+            dot.style.setProperty('--delay', `${-(i * 0.9)}s`);
+            dustLayer.appendChild(dot);
           }
         }
 
-        // Hero Pointer Parallax + Spotlight (paused when hero is off-screen)
-        if (!reducedMotion && heroEl) {
-          const bgEl = document.getElementById('hero-bg');
-          const centerEl = document.getElementById('hero-center');
-          const spotEl = document.getElementById('hero-spotlight');
-          const orbs = Array.from(document.querySelectorAll('.sweet-orb'));
-          let targetX = 0, targetY = 0, curX = 0, curY = 0;
-          let heroVisible = true;
-          let rafRunning = false;
-
-          const tick = () => {
-            if (!heroVisible) {
-              rafRunning = false;
-              return;
-            }
-            curX += (targetX - curX) * 0.08;
-            curY += (targetY - curY) * 0.08;
-            if (bgEl) bgEl.style.transform = `translate3d(${curX * -18}px, ${curY * -14}px, 0)`;
-            if (centerEl) centerEl.style.transform = `translate3d(${curX * 10}px, ${curY * 8}px, 0)`;
-            const t = performance.now() * 0.0014;
-            orbs.forEach((orb, idx) => {
-              const depth = Number(orb.getAttribute('data-depth')) || 20;
-              const bob = Math.sin(t + idx * 1.3) * 7;
-              orb.style.transform = `translate3d(${curX * depth}px, ${curY * depth * 0.8 + bob}px, 0)`;
-            });
-            window.requestAnimationFrame(tick);
-          };
-
-          const startLoop = () => {
-            if (!rafRunning && heroVisible) {
-              rafRunning = true;
-              window.requestAnimationFrame(tick);
-            }
-          };
-
+        // Desktop Hero Parallax on Floating Sweets (max +-10px)
+        const heroVisual = document.getElementById('hero-visual');
+        if (!reducedMotion && heroEl && heroVisual && window.matchMedia('(hover: hover)').matches) {
+          const floatSweets = Array.from(document.querySelectorAll('.float-sweet'));
           heroEl.addEventListener('pointermove', (e) => {
             const rect = heroEl.getBoundingClientRect();
             const nx = (e.clientX - rect.left) / rect.width - 0.5;
             const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            targetX = nx;
-            targetY = ny;
-            if (spotEl) {
-              spotEl.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-              spotEl.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-            }
+            floatSweets.forEach((el) => {
+              const d = Number(el.getAttribute('data-depth')) || 8;
+              el.style.marginLeft = `${nx * d}px`;
+              el.style.marginTop = `${ny * d}px`;
+            });
           });
-
           heroEl.addEventListener('pointerleave', () => {
-            targetX = 0;
-            targetY = 0;
+            floatSweets.forEach((el) => {
+              el.style.marginLeft = '0px';
+              el.style.marginTop = '0px';
+            });
           });
-
-          if ('IntersectionObserver' in window) {
-            const heroIo = new IntersectionObserver(
-              (entries) => {
-                heroVisible = entries[0].isIntersecting;
-                if (heroVisible) startLoop();
-              },
-              { threshold: 0.05 }
-            );
-            heroIo.observe(heroEl);
-          }
-          startLoop();
         }
 
         // Choose Your Plate Logic
@@ -2321,12 +2427,6 @@
 
         const servedIds = new Set();
         let activeCategoryTab = 'sweets';
-
-        const preloadPlateImage = (plate) => {
-          const url = commonsUrl(plate.img.file, 800);
-          const pre = new Image();
-          pre.src = url;
-        };
 
         const updateServingPanel = (plate) => {
           if (!plate || !servingPanel) return;
@@ -2449,13 +2549,12 @@
             img.width = 400;
             img.height = 400;
             img.loading = 'lazy';
+            img.decoding = 'async';
             img.onerror = () => handleImgError(img, plate.name);
             food.appendChild(img);
             well.appendChild(food);
 
             btn.appendChild(well);
-            btn.addEventListener('mouseenter', () => preloadPlateImage(plate), { once: true });
-            btn.addEventListener('focus', () => preloadPlateImage(plate), { once: true });
             btn.addEventListener('click', () => servePlate(plate.id));
 
             const cap = document.createElement('div');
@@ -2481,34 +2580,74 @@
           servePlate(next.id, true);
         });
 
-        // Hero orbs scroll to plates and serve
-        document.querySelectorAll('.sweet-orb').forEach((orb) => {
-          orb.addEventListener('click', () => {
-            const id = orb.getAttribute('data-serve');
+        // Hero floating sweets scroll to plates and serve
+        document.querySelectorAll('.float-sweet').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-serve');
             document.getElementById('plates')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
             window.setTimeout(() => servePlate(id, true), reducedMotion ? 0 : 420);
           });
         });
 
-        // Printed Menu Tabs
+        // Menu Image Cards + Category Pill Tabs
         const menuTabsEl = document.getElementById('menu-tabs');
-        const printedListEl = document.getElementById('printed-list');
+        const menuCardsGrid = document.getElementById('menu-cards-grid');
 
         const renderMenuCategory = (catId) => {
           const cat = MENU_CATEGORIES.find((c) => c.id === catId) || MENU_CATEGORIES[0];
-          if (!printedListEl) return;
-          printedListEl.innerHTML = '';
+          if (!menuCardsGrid) return;
+          menuCardsGrid.innerHTML = '';
+
           cat.items.forEach((item, idx) => {
-            const li = document.createElement('li');
-            li.className = 'printed-row row-slide';
-            li.style.animationDelay = `${idx * 45}ms`;
-            li.innerHTML = `
-              <span class="printed-name">${item.name}</span>
-              <span class="printed-dots" aria-hidden="true"></span>
-              <span class="printed-desc">${item.desc}</span>
-            `;
-            printedListEl.appendChild(li);
+            const card = document.createElement('article');
+            card.className = 'menu-item-card card-stagger';
+            if (idx < 8) {
+              card.style.animationDelay = `${idx * 60}ms`;
+            }
+
+            const media = document.createElement('div');
+            media.className = 'menu-card-media';
+
+            const badge = document.createElement('span');
+            badge.className = 'card-cat-badge';
+            badge.textContent = cat.label;
+            media.appendChild(badge);
+
+            const pill = document.createElement('span');
+            pill.className = 'card-price-pill';
+            pill.textContent = 'Ask at the counter';
+            media.appendChild(pill);
+
+            if (item.img) {
+              const img = document.createElement('img');
+              img.src = commonsUrl(item.img.file, 800);
+              img.alt = `${item.name}, ${item.desc.toLowerCase()}`;
+              img.width = 800;
+              img.height = 600;
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.onload = () => media.classList.add('is-loaded');
+              img.onerror = () => handleImgError(img, item.name);
+              media.appendChild(img);
+            } else {
+              media.classList.add('is-loaded');
+              const fb = document.createElement('div');
+              fb.className = 'img-fallback';
+              fb.setAttribute('role', 'img');
+              fb.setAttribute('aria-label', item.name);
+              fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z"/></svg><span>${item.name}</span>`;
+              media.appendChild(fb);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'menu-card-body';
+            body.innerHTML = `<h3>${item.name}</h3><p>${item.desc}</p>`;
+
+            card.appendChild(media);
+            card.appendChild(body);
+            menuCardsGrid.appendChild(card);
           });
+
           document.querySelectorAll('#menu-tabs .menu-tab').forEach((t) => {
             const active = t.getAttribute('data-cat') === cat.id;
             t.classList.toggle('is-active', active);
@@ -2573,7 +2712,7 @@
                 io.unobserve(entry.target);
               });
             },
-            { threshold: 0.14 }
+            { threshold: 0.15 }
           );
           reveals.forEach((el) => io.observe(el));
         } else {
